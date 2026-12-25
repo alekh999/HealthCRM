@@ -5,3 +5,8 @@ node_modules/
 npm-debug.log*
 .DS_Store
 coverage/
+.vercel
+.env*
+dist/
+.wrangler/
+.dev.vars

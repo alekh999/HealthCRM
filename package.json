@@ -7,17 +7,23 @@
     "node": ">=22"
   },
   "scripts": {
-    "start": "node server/index.js",
-    "dev": "node --watch server/index.js",
-    "check": "node --check server/index.js && node --check enhancements.js && node --check api-client.js && node --check config.js"
+    "build:pages": "npm run build:css && rm -rf dist && mkdir -p dist/_worker.js && cp index.html config.js api-client.js enhancements.js styles.css dist/ && wrangler deploy --dry-run --config server/worker-build.toml --outdir ../.wrangler/bundle && echo '{\"version\":1,\"include\":[\"/api/*\"],\"exclude\":[]}' > dist/_routes.json && cp .wrangler/bundle/worker.js dist/_worker.js/index.js",
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check server/worker.js && node --check server/index.js && node --check enhancements.js && node --check api-client.js && node --check config.js",
+    "deploy:pages": "npm run build:pages && wrangler pages deploy --branch main",
+    "build:css": "tailwindcss -i styles.src.css -o styles.css --minify"
   },
   "dependencies": {
-    "bcryptjs": "^3.0.2",
+    "@neondatabase/serverless": "^1.2.2",
     "cors": "^2.8.5",
     "express": "^5.1.0",
     "express-rate-limit": "^8.1.0",
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.2",
     "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
   }
 }

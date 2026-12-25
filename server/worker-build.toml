@@ -1,0 +1,9 @@
+# Only used to bundle server/worker.js: Pages config has no "alias" setting.
+name = "healthcrm-bundle"
+main = "worker.js"
+compatibility_date = "2026-10-30"
+compatibility_flags = ["nodejs_compat"]
+
+[alias]
+"node:http" = "./native-http.cjs"
+"http" = "./native-http.cjs"

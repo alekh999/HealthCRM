@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The second file holds the rupee sign. */
+@font-face {
+    font-family: 'Anek Latin';
+    font-weight: 400 700;
+    font-stretch: 75% 125%;
+    font-display: swap;
+    src: url(https://fonts.gstatic.com/s/aneklatin/v11/co3DmWZulTRoU4a8dqrWo6TpplLh4Uw.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'Anek Latin';
+    font-weight: 400 700;
+    font-stretch: 75% 125%;
+    font-display: swap;
+    src: url(https://fonts.gstatic.com/s/aneklatin/v11/co3DmWZulTRoU4a8dqrWo6rpplLh4Uzwrw.woff2) format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@layer base {
+    :focus-visible { @apply outline outline-2 outline-offset-2 outline-blue-500; }
+    input[type="checkbox"] { @apply accent-blue-600 dark:accent-blue-400; }
+}
+@layer components {
+    .display { @apply font-semibold tracking-tight text-gray-900 dark:text-gray-50; font-stretch: 112%; }
+    .panel { @apply rounded-2xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800; }
+    .label { @apply mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300; }
+    .field { @apply w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 placeholder:text-gray-500 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 disabled:bg-gray-100 disabled:text-gray-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 dark:placeholder:text-gray-400 dark:disabled:bg-gray-800 dark:[color-scheme:dark]; }
+    select.field { @apply appearance-none bg-no-repeat pr-10; background-position: right 0.75rem center; background-size: 1.1rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b8a8d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+    .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60; }
+    .btn-primary { @apply bg-blue-600 text-white hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600; }
+    .btn-quiet { @apply border border-gray-300 text-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700; }
+    .btn-danger { @apply bg-red-700 text-white hover:bg-red-800; }
+    .btn-row { @apply rounded-md px-2.5 py-1 text-sm font-medium transition-colors; }
+    .icon-btn { @apply inline-flex items-center justify-center rounded-lg p-2 text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700; }
+    .link { @apply text-sm font-semibold text-blue-600 hover:underline dark:text-blue-300; }
+    .spinner { @apply h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white; }
+    thead th { @apply whitespace-nowrap font-medium text-gray-600 dark:text-gray-300; }
+}

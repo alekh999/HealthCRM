@@ -14,8 +14,8 @@
     const el = $(selector);
     if (!el) return;
     el.textContent = message;
-    el.classList.toggle('text-red-600', isError);
-    el.classList.toggle('text-green-600', !isError);
+    ['text-red-600', 'dark:text-red-400'].forEach((name) => el.classList.toggle(name, isError));
+    ['text-green-700', 'dark:text-green-400'].forEach((name) => el.classList.toggle(name, !isError));
   }
 
   function setButtonBusy(button, busy, busyText = 'Please wait…') {
@@ -40,6 +40,21 @@
     return cell;
   }
 
+  const statusColours = {
+    Requested: 'bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-200',
+    Pending: 'bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-200',
+    Confirmed: 'bg-blue-100 text-blue-800 dark:bg-blue-800 dark:text-blue-100',
+    Completed: 'bg-green-100 text-green-900 dark:bg-green-900/50 dark:text-green-200',
+    Paid: 'bg-green-100 text-green-900 dark:bg-green-900/50 dark:text-green-200',
+    Active: 'bg-green-100 text-green-900 dark:bg-green-900/50 dark:text-green-200'
+  };
+  function statusPill(status) {
+    const pill = document.createElement('span');
+    pill.className = 'inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-sm font-medium ' + (statusColours[status] || 'bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-gray-200');
+    pill.textContent = status;
+    return pill;
+  }
+
   // Patients: database-backed patient listing, search, create, edit and delete.
   const patientBody = $('#patient-table-body');
   const patientStatus = $('#patient-status');
@@ -48,12 +63,12 @@
   const editPatientForm = $('#edit-patient-form');
   const addPatientModal = $('#add-patient-modal');
   const editPatientModal = $('#edit-patient-modal');
+  const deleteConfirmModal = $('#delete-confirm-modal');
   let patients = [];
+  let patientToDelete = null;
 
   function setModalOpen(modal, open) {
-    if (!modal) return;
-    modal.classList.toggle('hidden', !open);
-    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) window.HealthCRMUI.openModal(modal); else window.HealthCRMUI.closeModal(modal);
   }
 
   function closeModal(modal) {
@@ -64,7 +79,7 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = label;
-    button.className = className + ' px-2 py-1 rounded text-xs';
+    button.className = 'btn-row ' + className;
     button.dataset.patientAction = action;
     button.dataset.patientId = id;
     return button;
@@ -76,7 +91,7 @@
     if (!patients.length) {
       const row = document.createElement('tr');
       const cell = addCell(row, 'No patient records found.', 'p-4 text-center text-gray-500');
-      cell.colSpan = 7;
+      cell.colSpan = 6;
       patientBody.appendChild(row);
       return;
     }
@@ -92,12 +107,12 @@
       addCell(row, patient.contact);
       const actions = document.createElement('td');
       actions.className = 'p-3 flex flex-wrap gap-2';
-      actions.appendChild(patientActionButton('View', 'text-blue-700 bg-blue-50 hover:bg-blue-100', 'view', patient.id));
+      actions.appendChild(patientActionButton('View', 'text-blue-700 bg-blue-50 hover:bg-blue-100 dark:bg-blue-800 dark:text-blue-100 dark:hover:bg-blue-700', 'view', patient.id));
       if (['Administrator', 'Staff'].includes(window.__healthcrmUser?.role)) {
-        actions.appendChild(patientActionButton('Edit', 'text-amber-700 bg-amber-50 hover:bg-amber-100', 'edit', patient.id));
+        actions.appendChild(patientActionButton('Edit', 'text-gray-700 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-100 dark:hover:bg-gray-600', 'edit', patient.id));
       }
       if (window.__healthcrmUser?.role === 'Administrator') {
-        actions.appendChild(patientActionButton('Delete', 'text-red-700 bg-red-50 hover:bg-red-100', 'delete', patient.id));
+        actions.appendChild(patientActionButton('Delete', 'text-red-700 hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-900/40', 'delete', patient.id));
       }
       row.appendChild(actions);
       patientBody.appendChild(row);
@@ -111,7 +126,7 @@
       const data = await api.get('/api/patients' + (query ? '?q=' + encodeURIComponent(query) : ''));
       patients = data.patients || [];
       renderPatients();
-      if (patientStatus) patientStatus.textContent = patients.length + ' patient record(s) loaded from the clinic database.';
+      if (patientStatus) patientStatus.textContent = patients.length + (patients.length === 1 ? ' patient' : ' patients');
     } catch (error) {
       if (patientStatus) {
         patientStatus.textContent = error.message;
@@ -133,26 +148,33 @@
     if (!patient) return;
     const action = button.dataset.patientAction;
     if (action === 'view') {
-      window.alert([
-        'Patient: ' + patient.fullName,
-        'Patient number: ' + patient.patientNumber,
-        'Date of birth: ' + patient.dateOfBirth,
-        'Gender: ' + patient.gender,
-        'Contact: ' + patient.contact,
-        'Address: ' + (patient.address || 'Not provided'),
-        'Medical history: ' + (patient.medicalHistory || 'Not provided')
-      ].join('\n'));
+      $('#patient-view-modal-title').textContent = patient.fullName;
+      $('#patient-view-details').replaceChildren(...[
+        ['Patient ID', patient.patientNumber],
+        ['Date of birth', patient.dateOfBirth],
+        ['Gender', patient.gender],
+        ['Contact', patient.contact],
+        ['Address', patient.address || 'Not provided'],
+        ['Medical history', patient.medicalHistory || 'Not provided']
+      ].map(([label, value]) => {
+        const row = document.createElement('div');
+        row.className = 'grid grid-cols-3 gap-4 py-3';
+        const term = document.createElement('dt');
+        term.className = 'text-gray-600 dark:text-gray-400';
+        term.textContent = label;
+        const detail = document.createElement('dd');
+        detail.className = 'col-span-2 whitespace-pre-wrap break-words font-medium text-gray-900 dark:text-gray-100';
+        detail.textContent = value;
+        row.append(term, detail);
+        return row;
+      }));
+      setModalOpen($('#patient-view-modal'), true);
       return;
     }
     if (action === 'delete') {
-      if (!window.confirm('Delete the record for ' + patient.fullName + '? This cannot be undone.')) return;
-      try {
-        await api.remove('/api/patients/' + encodeURIComponent(patient.id));
-        await loadPatients(patientSearch?.value.trim() || '');
-        await loadDashboard();
-      } catch (error) {
-        window.alert(error.message);
-      }
+      patientToDelete = patient;
+      $('#delete-confirm-message').textContent = 'The record for ' + patient.fullName + ' (' + patient.patientNumber + ') will be removed.';
+      setModalOpen(deleteConfirmModal, true);
       return;
     }
     if (action === 'edit') {
@@ -165,6 +187,23 @@
       if ($('#edit-m-medicalHistory')) $('#edit-m-medicalHistory').value = patient.medicalHistory || '';
       $('#edit-modal-title').textContent = 'Edit Patient: ' + patient.fullName;
       setModalOpen(editPatientModal, true);
+    }
+  });
+
+  $('#confirm-delete-button')?.addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    if (!patientToDelete) return;
+    setButtonBusy(button, true, 'Deleting…');
+    try {
+      await api.remove('/api/patients/' + encodeURIComponent(patientToDelete.id));
+      window.HealthCRMUI.showToast('Patient record deleted.');
+      await Promise.all([loadPatients(patientSearch?.value.trim() || ''), loadDashboard()]);
+    } catch (error) {
+      window.HealthCRMUI.showToast(error.message, true);
+    } finally {
+      patientToDelete = null;
+      setButtonBusy(button, false);
+      closeModal(deleteConfirmModal);
     }
   });
 
@@ -190,8 +229,7 @@
       await api.post('/api/patients', body);
       addPatientForm.reset();
       closeModal(addPatientModal);
-      await loadPatients(patientSearch?.value.trim() || '');
-      await loadDashboard();
+      await Promise.all([loadPatients(patientSearch?.value.trim() || ''), loadDashboard()]);
       showStatus('#patient-status', 'Patient saved to the clinic database.');
     } catch (error) {
       showStatus('#patient-status', error.message, true);
@@ -216,8 +254,7 @@
       if ($('#edit-m-medicalHistory')) body.medicalHistory = $('#edit-m-medicalHistory').value.trim();
       await api.patch('/api/patients/' + encodeURIComponent(id), body);
       closeModal(editPatientModal);
-      await loadPatients(patientSearch?.value.trim() || '');
-      await loadDashboard();
+      await Promise.all([loadPatients(patientSearch?.value.trim() || ''), loadDashboard()]);
       showStatus('#patient-status', 'Patient record updated.');
     } catch (error) {
       showStatus('#patient-status', error.message, true);
@@ -243,14 +280,14 @@
       addCell(row, invoice.service);
       addCell(row, new Date(invoice.createdAt).toLocaleDateString('en-IN'));
       addCell(row, moneyINR(amount), 'p-3 text-right font-medium text-gray-700 dark:text-gray-300');
-      addCell(row, invoice.status);
+      addCell(row, '').appendChild(statusPill(invoice.status));
       const action = document.createElement('td');
       action.className = 'p-3';
       if (invoice.status !== 'Paid') {
         const paidButton = document.createElement('button');
         paidButton.type = 'button';
         paidButton.textContent = 'Mark paid';
-        paidButton.className = 'text-xs px-2.5 py-1.5 rounded bg-green-100 text-green-800 hover:bg-green-200';
+        paidButton.className = 'btn-row whitespace-nowrap bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-blue-800 dark:text-blue-100 dark:hover:bg-blue-700';
         paidButton.dataset.invoiceId = invoice.id;
         paidButton.dataset.invoiceAction = 'paid';
         action.appendChild(paidButton);
@@ -295,8 +332,7 @@
       });
       form.reset();
       showStatus('#invoice-status', 'Invoice saved to the clinic database in INR.');
-      await loadInvoices();
-      await loadDashboard();
+      await Promise.all([loadInvoices(), loadDashboard()]);
     } catch (error) {
       showStatus('#invoice-status', error.message, true);
     } finally {
@@ -310,8 +346,7 @@
     setButtonBusy(button, true, 'Updating…');
     try {
       await api.patch('/api/invoices/' + encodeURIComponent(button.dataset.invoiceId) + '/status', { status: 'Paid' });
-      await loadInvoices();
-      await loadDashboard();
+      await Promise.all([loadInvoices(), loadDashboard()]);
     } catch (error) {
       showStatus('#invoice-status', error.message, true);
       setButtonBusy(button, false);
@@ -586,7 +621,7 @@
     if (!appointments.length) {
       const row = document.createElement('tr');
       const cell = addCell(row, 'No appointment requests recorded yet.', 'p-4 text-center text-gray-500');
-      cell.colSpan = 6;
+      cell.colSpan = 7;
       appointmentBody.appendChild(row);
       return;
     }
@@ -597,15 +632,15 @@
       addCell(row, item.doctor);
       addCell(row, item.department);
       addCell(row, new Date(item.scheduledAt).toLocaleString('en-IN'));
-      addCell(row, item.status);
+      addCell(row, '').appendChild(statusPill(item.status));
       const action = document.createElement('td');
       action.className = 'p-3';
       const nextStatus = item.status === 'Requested' ? 'Confirmed' : item.status === 'Confirmed' ? 'Completed' : null;
       if (nextStatus && ['Administrator','Doctor','Staff'].includes(window.__healthcrmUser?.role)) {
         const button = document.createElement('button');
         button.type = 'button';
-        button.textContent = nextStatus;
-        button.className = 'px-2 py-1 rounded bg-blue-100 text-blue-800 text-xs';
+        button.textContent = nextStatus === 'Confirmed' ? 'Confirm' : 'Mark completed';
+        button.className = 'btn-row whitespace-nowrap bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-blue-800 dark:text-blue-100 dark:hover:bg-blue-700';
         button.dataset.appointmentId = item.id;
         button.dataset.appointmentStatus = nextStatus;
         action.appendChild(button);
@@ -625,7 +660,7 @@
     } catch (error) {
       const row = document.createElement('tr');
       const cell = addCell(row, error.message, 'p-4 text-red-600');
-      cell.colSpan = 6;
+      cell.colSpan = 7;
       appointmentBody.replaceChildren(row);
     }
   }
@@ -645,8 +680,7 @@
       });
       form.reset();
       showStatus('#appointment-status-message', 'Appointment request saved. Confirm the slot with reception.');
-      await loadAppointments();
-      await loadDashboard();
+      await Promise.all([loadAppointments(), loadDashboard()]);
     } catch (error) {
       showStatus('#appointment-status-message', error.message, true);
     } finally {
@@ -660,10 +694,9 @@
       await api.patch('/api/appointments/' + encodeURIComponent(button.dataset.appointmentId) + '/status', {
         status: button.dataset.appointmentStatus
       });
-      await loadAppointments();
-      await loadDashboard();
+      await Promise.all([loadAppointments(), loadDashboard()]);
     } catch (error) {
-      window.alert(error.message);
+      window.HealthCRMUI.showToast(error.message, true);
     }
   });
 
@@ -698,7 +731,8 @@
     users.forEach((user) => {
       const row = document.createElement('tr');
       row.className = 'border-t dark:border-gray-700';
-      [user.username, user.name, user.role, user.active ? 'Active' : 'Inactive'].forEach((value) => addCell(row, value));
+      [user.username, user.name, user.role].forEach((value) => addCell(row, value));
+      addCell(row, '').appendChild(statusPill(user.active ? 'Active' : 'Inactive'));
       body.appendChild(row);
     });
   }
@@ -822,10 +856,10 @@
   function setMessageTabStyles() {
     const inbox = $('#messages-inbox-tab');
     const sent = $('#messages-sent-tab');
-    inbox?.classList.toggle('bg-blue-600', messageFolder === 'inbox');
-    inbox?.classList.toggle('text-white', messageFolder === 'inbox');
-    sent?.classList.toggle('bg-blue-600', messageFolder === 'sent');
-    sent?.classList.toggle('text-white', messageFolder === 'sent');
+    inbox?.classList.toggle('!bg-blue-600', messageFolder === 'inbox');
+    inbox?.classList.toggle('!text-white', messageFolder === 'inbox');
+    sent?.classList.toggle('!bg-blue-600', messageFolder === 'sent');
+    sent?.classList.toggle('!text-white', messageFolder === 'sent');
   }
   $('#messages-inbox-tab')?.addEventListener('click', () => { messageFolder = 'inbox'; setMessageTabStyles(); loadInternalMessages(); });
   $('#messages-sent-tab')?.addEventListener('click', () => { messageFolder = 'sent'; setMessageTabStyles(); loadInternalMessages(); });
@@ -964,7 +998,15 @@
     const status = $('#dashboard-status');
     const setText = (selector, value) => { const el = $(selector); if (el) el.textContent = String(value); };
     try {
-      if (status) status.textContent = 'Refreshing live clinic data…';
+      const now = new Date();
+      const inIndia = (options) => new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', ...options }).format(now);
+      const hour = Number(inIndia({ hour: 'numeric', hourCycle: 'h23' }));
+      setText('#dashboard-greeting', 'Good ' + (hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening') + ', ' + (window.__healthcrmUser?.name || 'there'));
+      setText('#dashboard-date', inIndia({ weekday: 'long', day: 'numeric', month: 'long' }));
+      if (status) {
+        status.textContent = 'Refreshing clinic figures…';
+        status.classList.remove('text-red-300');
+      }
       const data = await api.get('/api/dashboard/summary');
       const summary = data.summary || {};
       setText('#dashboard-total-patients', summary.totalPatients ?? 0);
@@ -975,40 +1017,57 @@
       setText('#dashboard-completed-appointments', summary.completedAppointments ?? 0);
       setText('#dashboard-paid-amount', moneyINR(summary.paidAmount));
       setText('#dashboard-pending-amount', moneyINR(summary.pendingAmount));
+      const paid = Number(summary.paidAmount) || 0;
+      const billed = paid + (Number(summary.pendingAmount) || 0);
+      const paidBar = $('#dashboard-paid-bar');
+      if (paidBar) {
+        paidBar.classList.toggle('hidden', !billed);
+        paidBar.firstElementChild.style.width = (billed ? (paid / billed) * 100 : 0) + '%';
+      }
       const list = $('#dashboard-upcoming-list');
       if (list) {
         list.replaceChildren();
         const items = summary.upcoming || [];
         if (!items.length) {
           const empty = document.createElement('li');
-          empty.className = 'text-sm text-gray-500 dark:text-gray-400';
-          empty.textContent = 'No upcoming appointments.';
+          empty.className = 'py-3 text-gray-500 dark:text-gray-400';
+          empty.textContent = 'No upcoming appointments. New requests appear here.';
           list.appendChild(empty);
         } else {
           items.forEach((item) => {
             const li = document.createElement('li');
-            li.className = 'text-sm text-gray-600 dark:text-gray-300 border-b dark:border-gray-700 pb-2 last:border-b-0';
-            const who = document.createElement('p');
-            const patient = document.createElement('span');
-            patient.className = 'font-medium dark:text-gray-100';
-            patient.textContent = item.patient || 'Patient';
-            who.append(patient, document.createTextNode(' with ' + (item.doctor || 'Doctor')));
-            const when = document.createElement('p');
+            li.className = 'flex items-center gap-4 py-3';
             const date = new Date(item.scheduledAt);
-            when.textContent = Number.isNaN(date.getTime()) ? 'Date to be confirmed' : new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' }).format(date);
-            const detail = document.createElement('p');
-            detail.className = 'text-xs text-gray-500 dark:text-gray-400';
-            detail.textContent = (item.department || 'Department') + ' · ' + (item.status || 'Requested');
-            li.append(who, when, detail);
+            const known = !Number.isNaN(date.getTime());
+            const part = (options) => new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', ...options }).format(date);
+            const line = (text, className) => {
+              const el = document.createElement('p');
+              el.className = className;
+              el.textContent = text;
+              return el;
+            };
+            const when = document.createElement('div');
+            when.className = 'w-20 shrink-0 tabular-nums';
+            when.append(
+              line(known ? part({ timeStyle: 'short' }) : 'To confirm', 'font-semibold text-gray-900 dark:text-gray-50'),
+              line(known ? part({ day: 'numeric', month: 'short' }) : '', 'text-sm text-gray-500 dark:text-gray-400')
+            );
+            const who = document.createElement('div');
+            who.className = 'min-w-0 flex-1';
+            who.append(
+              line(item.patient || 'Patient', 'font-semibold text-gray-900 dark:text-gray-50'),
+              line((item.doctor || 'Doctor') + ', ' + (item.department || 'Department'), 'text-sm text-gray-600 dark:text-gray-300')
+            );
+            li.append(when, who, statusPill(item.status || 'Requested'));
             list.appendChild(li);
           });
         }
       }
-      if (status) status.textContent = 'Live figures from the clinic database · Updated ' + new Intl.DateTimeFormat('en-IN', { timeStyle: 'short' }).format(new Date());
+      if (status) status.textContent = 'Updated ' + new Intl.DateTimeFormat('en-IN', { timeStyle: 'short' }).format(new Date());
     } catch (error) {
       if (status) {
         status.textContent = 'Could not refresh dashboard: ' + error.message;
-        status.classList.add('text-red-600');
+        status.classList.add('text-red-300');
       }
     }
   }

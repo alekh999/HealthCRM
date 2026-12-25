@@ -2,15 +2,16 @@ import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
 import rateLimit from 'express-rate-limit';
-import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import pg from 'pg';
+import { neon } from '@neondatabase/serverless';
 import { randomUUID, randomBytes, createCipheriv, createDecipheriv } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+// Undefined in the Cloudflare bundle, where Pages serves the static files instead.
+const __dirname = import.meta.url ? path.dirname(fileURLToPath(import.meta.url)) : '/';
 const projectRoot = path.resolve(__dirname, '..');
 const app = express();
 const { Pool } = pg;
@@ -23,13 +24,19 @@ if (Buffer.from(process.env.DATA_ENCRYPTION_KEY, 'base64').length !== 32) {
   throw new Error('DATA_ENCRYPTION_KEY must be a base64-encoded 32-byte key.');
 }
 
-const pool = new Pool({
+// Cloudflare Workers cannot reuse a socket opened by another request, so a pg pool reconnects
+// for every query there. Neon's HTTP endpoint answers each query in one round trip.
+const pool = process.env.CLOUDFLARE_WORKER ? neonHttpPool() : new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: process.env.DATABASE_SSL === 'true' ? { rejectUnauthorized: false } : false,
   max: 5,
   idleTimeoutMillis: 30_000,
   connectionTimeoutMillis: 10_000
 });
+function neonHttpPool() {
+  const sql = neon(process.env.DATABASE_URL, { fullResults: true });
+  return { query: (text, params) => sql.query(text, params) };
+}
 
 const allowedOrigins = new Set(
   (process.env.CORS_ORIGINS || 'https://alekh999.github.io')
@@ -292,7 +299,13 @@ function requireRoles(...roles) {
 }
 const signedIn = [authRequired, loadUser];
 
-async function ensureSchemaAndAdmin() {
+// Postgres runs bcrypt because it exceeds the CPU limit of Cloudflare's free plan.
+const hashPassword = (param) => `crypt(${param}::text, gen_salt('bf', 12))`;
+// pgcrypto rejects the equivalent $2b$ prefix that bcryptjs wrote, so compare both as $2a$.
+const storedHash = "regexp_replace(password_hash, '^\\$2b\\$', '$2a$')";
+const passwordMatches = (param) => `crypt(${param}::text, ${storedHash}) = ${storedHash}`;
+
+export async function ensureSchemaAndAdmin() {
   const schema = await readFile(path.join(__dirname, 'schema.sql'), 'utf8');
   await pool.query(schema);
   const count = await pool.query('SELECT COUNT(*)::int AS count FROM app_users');
@@ -303,10 +316,9 @@ async function ensureSchemaAndAdmin() {
     if (!password || password.length < 12) {
       throw new Error('Set BOOTSTRAP_ADMIN_PASSWORD to a unique password of at least 12 characters before first deployment.');
     }
-    const passwordHash = await bcrypt.hash(password, 12);
     await pool.query(
-      'INSERT INTO app_users (id, username, full_name, role, password_hash) VALUES ($1,$2,$3,$4,$5)',
-      [randomUUID(), username, name, 'Administrator', passwordHash]
+      `INSERT INTO app_users (id, username, full_name, role, password_hash) VALUES ($1,$2,$3,$4,${hashPassword('$5')})`,
+      [randomUUID(), username, name, 'Administrator', password]
     );
     console.log('Initial administrator account created. Credentials are not logged.');
   }
@@ -326,16 +338,22 @@ app.post('/api/auth/login', loginLimiter, handleAsync(async (req, res) => {
   const password = typeof req.body?.password === 'string' ? req.body.password : '';
   if (!password || password.length > 256) return res.status(400).json({ error: 'Username and password are required.' });
 
+  // One statement checks the password and records the sign-in, which saves a round trip.
   const result = await pool.query(
-    'SELECT id, username, full_name, role, password_hash, active, token_version FROM app_users WHERE username = $1',
-    [username]
+    `WITH account AS MATERIALIZED (
+       SELECT id, username, full_name, role, active, token_version, ${passwordMatches('$2')} AS password_ok FROM app_users WHERE username = $1
+     ), logged AS (
+       INSERT INTO audit_events (id, actor_user_id, event_type, entity_type, entity_id)
+       SELECT $3::uuid, id, 'login', 'user', id::text FROM account WHERE active AND password_ok
+     )
+     SELECT * FROM account`,
+    [username, password, randomUUID()]
   );
   const row = result.rows[0];
-  const valid = row && row.active && await bcrypt.compare(password, row.password_hash);
+  const valid = row && row.active && row.password_ok;
   if (!valid) return res.status(401).json({ error: 'Invalid username or password.' });
 
   const token = jwt.sign({ sub: row.id, ver: Number(row.token_version || 0) }, process.env.JWT_SECRET, { expiresIn: '8h', issuer: 'healthcrm' });
-  await audit(row.id, 'login', 'user', row.id);
   res.json({ token, user: toUser(row), expiresIn: 28800 });
 }));
 
@@ -359,12 +377,11 @@ app.post('/api/auth/change-password', ...signedIn, handleAsync(async (req, res) 
   if (!currentPassword || newPassword.length < 12 || newPassword.length > 256) {
     return res.status(400).json({ error: 'Enter your current password and a new password of at least 12 characters.' });
   }
-  const result = await pool.query('SELECT password_hash FROM app_users WHERE id = $1', [req.user.id]);
-  if (!(await bcrypt.compare(currentPassword, result.rows[0].password_hash))) {
+  const result = await pool.query(`SELECT ${passwordMatches('$2')} AS password_ok FROM app_users WHERE id = $1`, [req.user.id, currentPassword]);
+  if (!result.rows[0].password_ok) {
     return res.status(400).json({ error: 'Current password is incorrect.' });
   }
-  const passwordHash = await bcrypt.hash(newPassword, 12);
-  const updated = await pool.query('UPDATE app_users SET password_hash = $1, token_version = token_version + 1, updated_at = NOW() WHERE id = $2 RETURNING token_version', [passwordHash, req.user.id]);
+  const updated = await pool.query(`UPDATE app_users SET password_hash = ${hashPassword('$1')}, token_version = token_version + 1, updated_at = NOW() WHERE id = $2 RETURNING token_version`, [newPassword, req.user.id]);
   await audit(req.user.id, 'password_changed', 'user', req.user.id);
   const token = jwt.sign({ sub: req.user.id, ver: Number(updated.rows[0].token_version) }, process.env.JWT_SECRET, { expiresIn: '8h', issuer: 'healthcrm' });
   res.json({ ok: true, token, message: 'Password updated. Other sessions have been revoked.' });
@@ -385,12 +402,11 @@ app.post('/api/users', ...signedIn, requireRoles('Administrator'), handleAsync(a
   if (!/^[a-z0-9._-]+$/.test(username)) return res.status(400).json({ error: 'Username can contain lowercase letters, numbers, dots, underscores and hyphens only.' });
   if (!['Administrator', 'Doctor', 'Staff'].includes(role)) return res.status(400).json({ error: 'Choose Administrator, Doctor or Staff.' });
   if (password.length < 12 || password.length > 256) return res.status(400).json({ error: 'Initial password must contain at least 12 characters.' });
-  const passwordHash = await bcrypt.hash(password, 12);
   const id = randomUUID();
   try {
     const result = await pool.query(
-      'INSERT INTO app_users (id, username, full_name, role, password_hash) VALUES ($1,$2,$3,$4,$5) RETURNING id, username, full_name, role, active, created_at',
-      [id, username, fullName, role, passwordHash]
+      `INSERT INTO app_users (id, username, full_name, role, password_hash) VALUES ($1,$2,$3,$4,${hashPassword('$5')}) RETURNING id, username, full_name, role, active, created_at`,
+      [id, username, fullName, role, password]
     );
     await audit(req.user.id, 'user_created', 'user', id);
     res.status(201).json({ user: { ...toUser(result.rows[0]), active: result.rows[0].active, createdAt: result.rows[0].created_at } });
@@ -787,6 +803,7 @@ app.post('/api/reports/summarize', ...signedIn, requireRoles('Administrator', 'D
 app.get('/', (req, res) => res.sendFile(path.join(projectRoot, 'index.html')));
 app.get('/index.html', (req, res) => res.sendFile(path.join(projectRoot, 'index.html')));
 app.get('/enhancements.js', (req, res) => res.sendFile(path.join(projectRoot, 'enhancements.js')));
+app.get('/styles.css', (req, res) => res.sendFile(path.join(projectRoot, 'styles.css')));
 app.get('/config.js', (req, res) => res.sendFile(path.join(projectRoot, 'config.js')));
 app.get('/api-client.js', (req, res) => res.sendFile(path.join(projectRoot, 'api-client.js')));
 app.get('/favicon.ico', (req, res) => res.status(204).end());
@@ -800,11 +817,4 @@ app.use((error, req, res, next) => {
   res.status(status).json({ error: status >= 500 ? (status === 503 || status === 502 ? error.message : 'An unexpected server error occurred.') : error.message });
 });
 
-const port = Number(process.env.PORT || 10000);
-await ensureSchemaAndAdmin();
-app.listen(port, '0.0.0.0', () => console.log(`HealthCRM API listening on port ${port}`));
-
-process.on('SIGTERM', async () => {
-  await pool.end();
-  process.exit(0);
-});
+export { app, pool };

@@ -4,229 +4,210 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jabalpur Clinic Portal | Healthcare CRM</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                },
-            },
-        }
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet preconnect" >
-    <style>
-        :root {
-            --spinner-size: 1em;
-            --spinner-border-width: 2px;
-            --spinner-border-color: #fff;
-            --spinner-border-partial-color: rgba(255, 255, 255, 0.3);
-        }
-        body { font-family: 'Inter', sans-serif; }
-        .hidden { display: none; }
-        .spinner {
-            border: var(--spinner-border-width) solid var(--spinner-border-partial-color);
-            border-radius: 50%;
-            border-top-color: var(--spinner-border-color);
-            width: var(--spinner-size);
-            height: var(--spinner-size);
-            animation: spin 1s linear infinite;
-        }
-        @keyframes spin { to { transform: rotate(360deg); } }
-    </style>
+    <link rel="preload" href="https://fonts.gstatic.com/s/aneklatin/v11/co3DmWZulTRoU4a8dqrWo6TpplLh4Uw.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./styles.css">
     </head>
-<body class="bg-gray-100 dark:bg-gray-900">
+<body class="bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200">
+    <svg width="0" height="0" class="absolute" aria-hidden="true"><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0f3f45"/><stop offset=".6" stop-color="#4c8f92"/><stop offset="1" stop-color="#e6d3cd"/></linearGradient><linearGradient id="river" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2c7c7f"/><stop offset="1" stop-color="#0a2c32"/></linearGradient><symbol id="gorge" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice"><path fill="url(#sky)" d="M0 0h800v560H0z"/><g id="cliffs"><path fill="#c2d4d8" d="M-10 332 11 326 37 357 37 433 -10 412z"/><path fill="#b5cace" d="M-10 412 37 433 11 504z"/><path fill="#b5cace" d="M-10 412 11 504 -10 524z"/><path fill="#b5cace" d="M37 433 37 482 11 504z"/><path fill="#a9c1c6" d="M-10 524 11 504 37 482 37 560 -10 560z"/><path fill="#cfdde0" d="M37 357 63 348 85 390 85 466 37 410z"/><path fill="#b5cace" d="M37 410 85 466 63 518z"/><path fill="#cfdde0" d="M37 410 63 518 37 538z"/><path fill="#b5cace" d="M85 466 85 514 63 518z"/><path fill="#9fb9bf" d="M37 538 63 518 85 514 85 560 37 560z"/><path fill="#c2d4d8" d="M85 390 113 375 133 389 133 433 85 435z"/><path fill="#c2d4d8" d="M85 435 133 433 113 522z"/><path fill="#b5cace" d="M85 435 113 522 85 542z"/><path fill="#cfdde0" d="M133 433 133 512 113 522z"/><path fill="#a9c1c6" d="M85 542 113 522 133 512 133 560 85 560z"/><path fill="#cfdde0" d="M133 389 156 377 181 407 181 465 133 449z"/><path fill="#c2d4d8" d="M133 449 181 465 156 508z"/><path fill="#b5cace" d="M133 449 156 508 133 528z"/><path fill="#cfdde0" d="M181 465 181 519 156 508z"/><path fill="#9fb9bf" d="M133 528 156 508 181 519 181 560 133 560z"/><path fill="#c2d4d8" d="M181 407 198 379 228 430 228 471 181 467z"/><path fill="#cfdde0" d="M181 467 228 471 198 506z"/><path fill="#c2d4d8" d="M181 467 198 506 181 526z"/><path fill="#cfdde0" d="M228 471 228 515 198 506z"/><path fill="#a9c1c6" d="M181 526 198 506 228 515 228 560 181 560z"/><path fill="#cfdde0" d="M228 430 245 420 276 454 276 488 228 484z"/><path fill="#cfdde0" d="M228 484 276 488 245 533z"/><path fill="#c2d4d8" d="M228 484 245 533 228 553z"/><path fill="#c2d4d8" d="M276 488 276 535 245 533z"/><path fill="#9fb9bf" d="M228 553 245 533 276 535 276 560 228 560z"/><path fill="#c2d4d8" d="M276 454 304 436 324 448 324 485 276 501z"/><path fill="#c2d4d8" d="M276 501 324 485 304 519z"/><path fill="#cfdde0" d="M276 501 304 519 276 539z"/><path fill="#c2d4d8" d="M324 485 324 529 304 519z"/><path fill="#a9c1c6" d="M276 539 304 519 324 529 324 560 276 560z"/><path fill="#cfdde0" d="M324 448 344 441 372 466 372 507 324 483z"/><path fill="#cfdde0" d="M324 483 372 507 344 532z"/><path fill="#cfdde0" d="M324 483 344 532 324 552z"/><path fill="#c2d4d8" d="M372 507 372 524 344 532z"/><path fill="#9fb9bf" d="M324 552 344 532 372 524 372 560 324 560z"/><path fill="#c2d4d8" d="M372 466 391 439 420 525 420 534 372 504z"/><path fill="#cfdde0" d="M372 504 420 534 391 532z"/><path fill="#c2d4d8" d="M372 504 391 532 372 552z"/><path fill="#b5cace" d="M420 534 420 549 391 532z"/><path fill="#a9c1c6" d="M372 552 391 532 420 549 420 560 372 560z"/><path fill="#c2d4d8" d="M810 348 784 325 762 347 762 401 810 443z"/><path fill="#cfdde0" d="M810 443 762 401 784 483z"/><path fill="#cfdde0" d="M810 443 784 483 810 503z"/><path fill="#cfdde0" d="M762 401 762 517 784 483z"/><path fill="#a9c1c6" d="M810 503 784 483 762 517 762 560 810 560z"/><path fill="#cfdde0" d="M762 347 741 341 714 382 714 435 762 409z"/><path fill="#cfdde0" d="M762 409 714 435 741 507z"/><path fill="#cfdde0" d="M762 409 741 507 762 527z"/><path fill="#cfdde0" d="M714 435 714 500 741 507z"/><path fill="#9fb9bf" d="M762 527 741 507 714 500 714 560 762 560z"/><path fill="#c2d4d8" d="M714 382 691 360 666 400 666 447 714 447z"/><path fill="#c2d4d8" d="M714 447 666 447 691 510z"/><path fill="#b5cace" d="M714 447 691 510 714 530z"/><path fill="#cfdde0" d="M666 447 666 507 691 510z"/><path fill="#a9c1c6" d="M714 530 691 510 666 507 666 560 714 560z"/><path fill="#cfdde0" d="M666 400 638 389 618 403 618 448 666 467z"/><path fill="#b5cace" d="M666 467 618 448 638 500z"/><path fill="#cfdde0" d="M666 467 638 500 666 520z"/><path fill="#cfdde0" d="M618 448 618 525 638 500z"/><path fill="#9fb9bf" d="M666 520 638 500 618 525 618 560 666 560z"/><path fill="#c2d4d8" d="M618 403 589 380 571 407 571 474 618 465z"/><path fill="#cfdde0" d="M618 465 571 474 589 503z"/><path fill="#c2d4d8" d="M618 465 589 503 618 523z"/><path fill="#cfdde0" d="M571 474 571 527 589 503z"/><path fill="#a9c1c6" d="M618 523 589 503 571 527 571 560 618 560z"/><path fill="#cfdde0" d="M571 407 544 395 523 441 523 471 571 448z"/><path fill="#c2d4d8" d="M571 448 523 471 544 528z"/><path fill="#b5cace" d="M571 448 544 528 571 548z"/><path fill="#c2d4d8" d="M523 471 523 518 544 528z"/><path fill="#9fb9bf" d="M571 548 544 528 523 518 523 560 571 560z"/><path fill="#c2d4d8" d="M523 441 503 420 475 491 475 511 523 477z"/><path fill="#b5cace" d="M523 477 475 511 503 529z"/><path fill="#b5cace" d="M523 477 503 529 523 549z"/><path fill="#b5cace" d="M475 511 475 533 503 529z"/><path fill="#a9c1c6" d="M523 549 503 529 475 533 475 560 523 560z"/><path fill="#cfdde0" d="M475 491 457 474 427 494 427 513 475 509z"/><path fill="#c2d4d8" d="M475 509 427 513 457 545z"/><path fill="#cfdde0" d="M475 509 457 545 475 565z"/><path fill="#cfdde0" d="M427 513 427 543 457 545z"/><path fill="#9fb9bf" d="M475 565 457 545 427 543 427 560 475 560z"/><path fill="#c2d4d8" d="M427 494 409 485 380 493 380 513 427 511z"/><path fill="#c2d4d8" d="M427 511 380 513 409 540z"/><path fill="#c2d4d8" d="M427 511 409 540 427 560z"/><path fill="#b5cace" d="M380 513 380 546 409 540z"/><path fill="#a9c1c6" d="M427 560 409 540 380 546 380 560 427 560z"/><path fill="#eef2f1" d="M-10 295 5 268 22 295 22 412 -10 398z"/><path fill="#e9dfe0" d="M-10 398 22 412 5 455z"/><path fill="#e9dfe0" d="M-10 398 5 455 -10 475z"/><path fill="#eef2f1" d="M22 412 22 487 5 455z"/><path fill="#8fa9b0" d="M-10 475 5 455 22 487 22 560 -10 560z"/><path fill="#fbfcfb" d="M22 295 42 266 54 293 54 363 22 414z"/><path fill="#dcccd0" d="M22 414 54 363 42 483z"/><path fill="#dcccd0" d="M22 414 42 483 22 503z"/><path fill="#eef2f1" d="M54 363 54 492 42 483z"/><path fill="#a59ea8" d="M22 503 42 483 54 492 54 560 22 560z"/><path fill="#eef2f1" d="M54 293 74 276 86 311 86 418 54 402z"/><path fill="#fbfcfb" d="M54 402 86 418 74 472z"/><path fill="#d5dfe2" d="M54 402 74 472 54 492z"/><path fill="#c3d0d6" d="M86 418 86 494 74 472z"/><path fill="#7f9ba3" d="M54 492 74 472 86 494 86 560 54 560z"/><path fill="#fbfcfb" d="M86 311 98 295 118 301 118 400 86 373z"/><path fill="#dcccd0" d="M86 373 118 400 98 479z"/><path fill="#fbfcfb" d="M86 373 98 479 86 499z"/><path fill="#e9dfe0" d="M118 400 118 457 98 479z"/><path fill="#8fa9b0" d="M86 499 98 479 118 457 118 560 86 560z"/><path fill="#eef2f1" d="M118 301 135 283 151 355 151 436 118 411z"/><path fill="#d5dfe2" d="M118 411 151 436 135 476z"/><path fill="#c3d0d6" d="M118 411 135 476 118 496z"/><path fill="#fbfcfb" d="M151 436 151 508 135 476z"/><path fill="#a59ea8" d="M118 496 135 476 151 508 151 560 118 560z"/><path fill="#fbfcfb" d="M151 355 162 325 183 351 183 424 151 427z"/><path fill="#fbfcfb" d="M151 427 183 424 162 490z"/><path fill="#d5dfe2" d="M151 427 162 490 151 510z"/><path fill="#c3d0d6" d="M183 424 183 480 162 490z"/><path fill="#7f9ba3" d="M151 510 162 490 183 480 183 560 151 560z"/><path fill="#eef2f1" d="M183 351 195 328 215 386 215 446 183 430z"/><path fill="#eef2f1" d="M183 430 215 446 195 513z"/><path fill="#c3d0d6" d="M183 430 195 513 183 533z"/><path fill="#eef2f1" d="M215 446 215 503 195 513z"/><path fill="#8fa9b0" d="M183 533 195 513 215 503 215 560 183 560z"/><path fill="#fbfcfb" d="M215 386 229 370 247 456 247 489 215 455z"/><path fill="#dcccd0" d="M215 455 247 489 229 522z"/><path fill="#e9dfe0" d="M215 455 229 522 215 542z"/><path fill="#eef2f1" d="M247 489 247 528 229 522z"/><path fill="#a59ea8" d="M215 542 229 522 247 528 247 560 215 560z"/><path fill="#eef2f1" d="M247 456 261 445 280 496 280 522 247 495z"/><path fill="#c3d0d6" d="M247 495 280 522 261 534z"/><path fill="#e9dfe0" d="M247 495 261 534 247 554z"/><path fill="#eef2f1" d="M280 522 280 536 261 534z"/><path fill="#7f9ba3" d="M247 554 261 534 280 536 280 560 247 560z"/><path fill="#e6edec" d="M810 282 797 262 782 284 782 379 810 357z"/><path fill="#ccd8dc" d="M810 357 782 379 797 500z"/><path fill="#d8c8cd" d="M810 357 797 500 810 520z"/><path fill="#e4d8da" d="M782 379 782 495 797 500z"/><path fill="#8fa9b0" d="M810 520 797 500 782 495 782 560 810 560z"/><path fill="#f7f9f8" d="M782 284 765 272 754 315 754 418 782 392z"/><path fill="#bccbd1" d="M782 392 754 418 765 484z"/><path fill="#f7f9f8" d="M782 392 765 484 782 504z"/><path fill="#d8c8cd" d="M754 418 754 477 765 484z"/><path fill="#a59ea8" d="M782 504 765 484 754 477 754 560 782 560z"/><path fill="#e6edec" d="M754 315 744 307 726 320 726 407 754 411z"/><path fill="#ccd8dc" d="M754 411 726 407 744 477z"/><path fill="#ccd8dc" d="M754 411 744 477 754 497z"/><path fill="#e6edec" d="M726 407 726 502 744 477z"/><path fill="#7f9ba3" d="M754 497 744 477 726 502 726 560 754 560z"/><path fill="#f7f9f8" d="M726 320 716 295 698 319 698 419 726 381z"/><path fill="#f7f9f8" d="M726 381 698 419 716 475z"/><path fill="#ccd8dc" d="M726 381 716 475 726 495z"/><path fill="#f7f9f8" d="M698 419 698 470 716 475z"/><path fill="#8fa9b0" d="M726 495 716 475 698 470 698 560 726 560z"/><path fill="#e6edec" d="M698 319 683 309 671 386 671 452 698 409z"/><path fill="#ccd8dc" d="M698 409 671 452 683 502z"/><path fill="#e4d8da" d="M698 409 683 502 698 522z"/><path fill="#e6edec" d="M671 452 671 523 683 502z"/><path fill="#a59ea8" d="M698 522 683 502 671 523 671 560 698 560z"/><path fill="#f7f9f8" d="M671 386 659 347 643 375 643 449 671 454z"/><path fill="#e4d8da" d="M671 454 643 449 659 509z"/><path fill="#bccbd1" d="M671 454 659 509 671 529z"/><path fill="#d8c8cd" d="M643 449 643 487 659 509z"/><path fill="#7f9ba3" d="M671 529 659 509 643 487 643 560 671 560z"/><path fill="#e6edec" d="M643 375 626 349 615 424 615 471 643 456z"/><path fill="#e6edec" d="M643 456 615 471 626 523z"/><path fill="#f7f9f8" d="M643 456 626 523 643 543z"/><path fill="#ccd8dc" d="M615 471 615 509 626 523z"/><path fill="#8fa9b0" d="M643 543 626 523 615 509 615 560 643 560z"/><path fill="#f7f9f8" d="M615 424 600 420 587 499 587 523 615 483z"/><path fill="#ccd8dc" d="M615 483 587 523 600 509z"/><path fill="#bccbd1" d="M615 483 600 509 615 529z"/><path fill="#bccbd1" d="M587 523 587 541 600 509z"/><path fill="#a59ea8" d="M615 529 600 509 587 541 587 560 615 560z"/><path fill="#e6edec" d="M587 499 575 489 560 504 560 523 587 522z"/><path fill="#f7f9f8" d="M587 522 560 523 575 545z"/><path fill="#d8c8cd" d="M587 522 575 545 587 565z"/><path fill="#d8c8cd" d="M560 523 560 541 575 545z"/><path fill="#7f9ba3" d="M587 565 575 545 560 541 560 560 587 560z"/></g><path fill="url(#river)" d="M0 560h800v440H0z"/><use href="#cliffs" transform="matrix(1 0 0 -.8 0 1008)" opacity=".2"/><path stroke="#cfe6e4" stroke-width="3" stroke-linecap="round" opacity=".15" d="M258 590h102"/><path stroke="#cfe6e4" stroke-width="2" stroke-linecap="round" opacity=".14" d="M357 607h122"/><path stroke="#cfe6e4" stroke-width="2" stroke-linecap="round" opacity=".34" d="M56 624h129"/><path stroke="#cfe6e4" stroke-width="3" stroke-linecap="round" opacity=".14" d="M78 641h152"/><path stroke="#cfe6e4" stroke-width="2" stroke-linecap="round" opacity=".29" d="M471 658h110"/><path stroke="#cfe6e4" stroke-width="2" stroke-linecap="round" opacity=".12" d="M263 675h56"/><path stroke="#cfe6e4" stroke-width="2" stroke-linecap="round" opacity=".37" d="M75 692h84"/><path stroke="#cfe6e4" stroke-width="3" stroke-linecap="round" opacity=".22" d="M183 709h160"/><path stroke="#cfe6e4" stroke-width="2" stroke-linecap="round" opacity=".28" d="M570 726h152"/><path stroke="#cfe6e4" stroke-width="2" stroke-linecap="round" opacity=".30" d="M128 743h96"/><path stroke="#cfe6e4" stroke-width="2" stroke-linecap="round" opacity=".28" d="M612 760h114"/><path stroke="#cfe6e4" stroke-width="3" stroke-linecap="round" opacity=".29" d="M208 777h105"/><path stroke="#cfe6e4" stroke-width="2" stroke-linecap="round" opacity=".33" d="M430 794h93"/><path stroke="#cfe6e4" stroke-width="2" stroke-linecap="round" opacity=".16" d="M597 811h109"/><path stroke="#cfe6e4" stroke-width="3" stroke-linecap="round" opacity=".27" d="M245 828h145"/><path stroke="#cfe6e4" stroke-width="3" stroke-linecap="round" opacity=".15" d="M555 845h41"/><path stroke="#cfe6e4" stroke-width="3" stroke-linecap="round" opacity=".24" d="M68 862h51"/><path stroke="#cfe6e4" stroke-width="3" stroke-linecap="round" opacity=".24" d="M597 879h71"/><path stroke="#cfe6e4" stroke-width="2" stroke-linecap="round" opacity=".14" d="M210 896h56"/><path stroke="#cfe6e4" stroke-width="3" stroke-linecap="round" opacity=".26" d="M463 913h143"/><path stroke="#cfe6e4" stroke-width="2" stroke-linecap="round" opacity=".19" d="M524 930h166"/><path stroke="#cfe6e4" stroke-width="2" stroke-linecap="round" opacity=".22" d="M484 947h161"/><path stroke="#cfe6e4" stroke-width="3" stroke-linecap="round" opacity=".22" d="M151 964h89"/><path stroke="#cfe6e4" stroke-width="2" stroke-linecap="round" opacity=".31" d="M70 981h106"/><path fill="#0b2a30" d="M352 672q58 26 122 0l-16 24q-44 12-90 0z"/><path fill="#0b2a30" d="M392 676v-34h42v34z"/><path fill="#17474e" d="M386 644q27-24 54 0z"/><circle cx="446" cy="660" r="26" fill="#f0b04a" opacity=".25"/><circle cx="446" cy="660" r="6" fill="#f6c264"/><path stroke="#f0b04a" stroke-width="4" stroke-linecap="round" opacity=".55" d="M440 716h14M434 734h24M442 752h10"/></symbol><symbol id="i-layout-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></symbol><symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol><symbol id="i-message-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-log-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m16 17 5-5-5-5" /> <path d="M21 12H9" /> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol><symbol id="i-circle-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M8 12h8" /> <path d="M12 8v8" /></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-ban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M4.929 4.929 19.07 19.071" /></symbol><symbol id="i-circle-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /></symbol><symbol id="i-mark" viewBox="0 0 32 32"><path fill="#fbfcfb" d="M2 21 9 6l5 15z"/><path fill="#c3d0d6" d="M9 6l8 6-3 9z"/><path fill="#e9dfe0" d="M18 21l6-12 6 12z"/><path fill="none" stroke="#72b5b1" stroke-width="2" stroke-linecap="round" d="M2 26q4-3 7 0t7 0 7 0 7 0"/></symbol></svg>
     <noscript>
         <div style="padding: 20px; background-color: #ffdddd; border: 1px solid #ff0000; text-align: center;">
             This application requires JavaScript to function properly. Please enable JavaScript in your browser settings.
         </div>
     </noscript>
 
-    <div id="login-screen" class="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-100 via-purple-100 to-indigo-100">
-        <div class="w-full max-w-md p-8 space-y-6 bg-white rounded-xl shadow-lg">
-            <h2 class="text-3xl font-bold text-center text-gray-800">Jabalpur Clinic Portal</h2>
-            <p class="text-center text-gray-600">Access your account</p>
-            <form id="login-form" class="space-y-6">
-                <div><label for="username" class="text-sm font-medium text-gray-700 block mb-2">Username</label><input id="username" type="text" required placeholder="e.g., admin, doctor, staff" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition duration-150 ease-in-out" autocomplete="username" data-testid="username-input"/></div>
-                <div><label for="password" class="text-sm font-medium text-gray-700 block mb-2">Password</label><input id="password" type="password" required placeholder="Enter your password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition duration-150 ease-in-out" autocomplete="current-password" minlength="8" data-testid="password-input"/></div>
-                <p id="login-error" class="text-sm text-red-600 text-center hidden">Invalid username or password.</p>
-                <div>
-                    <button type="submit" id="login-button" data-testid="login-button" class="w-full py-2 px-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-75 transition duration-150 ease-in-out flex items-center justify-center disabled:opacity-75" aria-live="polite" aria-busy="false">
-                        <span class="default-text">Login</span>
-                        <span class="loading-state hidden items-center gap-2" aria-hidden="true">
-                            <span class="spinner"></span>
-                            <span>Logging in...</span>
-                        </span>
-                    </button>
+    <div id="login-screen" class="mx-auto min-h-screen max-w-4xl bg-white shadow-xl">
+        <div class="flex min-h-screen flex-col lg:flex-row">
+            <div class="shrink-0 bg-blue-900 lg:sticky lg:top-0 lg:h-screen lg:w-1/2">
+                <div class="grid h-full">
+                    <svg class="col-start-1 row-start-2 h-52 w-full lg:row-start-1 lg:h-full" role="img" aria-label="A boat with a lamp on the Narmada between the Marble Rocks"><use href="#gorge"/></svg>
+                    <div class="col-start-1 row-start-1 p-6 text-white lg:p-12">
+                        <p class="text-4xl font-semibold tracking-tight [font-stretch:120%] lg:text-6xl">Jabalpur Clinic</p>
+                        <p class="mt-2 max-w-md text-blue-100 lg:mt-4 lg:text-lg">Patient records, appointments and billing in one place.</p>
+                    </div>
                 </div>
-                <p class="text-xs text-center text-gray-500">Sign in with the account created by your clinic administrator.</p>
-            </form>
-            <div class="pt-2 border-t border-gray-100">
-                <button type="button" id="public-assistant-toggle" class="w-full text-sm font-medium text-blue-700 hover:text-blue-900 py-2">Need help? Ask the clinic assistant</button>
-                <div id="public-assistant-panel" class="hidden space-y-3 pt-2">
-                    <div id="public-assistant-messages" class="h-40 overflow-y-auto rounded-lg bg-gray-50 p-3 space-y-2 text-sm" aria-live="polite"></div>
+            </div>
+            <div class="flex flex-1 justify-center px-6 py-10 lg:items-center lg:px-12">
+                <div class="w-full max-w-md space-y-8">
+                    <form id="login-form" class="space-y-5">
+                        <h1 class="display text-3xl">Staff sign in</h1>
+                        <div><label for="username" class="label">Username</label><input id="username" type="text" required class="field" autocomplete="username" autocapitalize="none" data-testid="username-input"/></div>
+                        <div><label for="password" class="label">Password</label><input id="password" type="password" required class="field" autocomplete="current-password" minlength="8" data-testid="password-input"/></div>
+                        <p id="login-error" role="alert" class="hidden rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">Invalid username or password.</p>
+                        <button type="submit" id="login-button" data-testid="login-button" class="btn btn-primary w-full" aria-live="polite" aria-busy="false">
+                            <span class="default-text">Sign in</span>
+                            <span class="loading-state hidden items-center gap-2"><span class="spinner"></span><span>Signing in…</span></span>
+                        </button>
+                        <p class="text-sm text-gray-600">Your clinic administrator creates staff accounts.</p>
+                    </form>
+                    <div class="space-y-4 border-t border-gray-200 pt-6">
+                        <h2 class="display text-xl">Visiting as a patient?</h2>
+                        <div class="flex flex-wrap gap-3">
+                            <button type="button" id="public-booking-toggle" class="btn btn-quiet">Book an appointment</button>
+                            <button type="button" id="public-assistant-toggle" class="btn btn-quiet">Ask a question</button>
+                        </div>
+                        <div id="public-booking-panel" class="hidden space-y-4 rounded-2xl bg-gray-100 p-5">
+                    <div><h3 class="display text-xl">Request an appointment</h3><p class="text-sm text-gray-600">Reception will contact you to confirm a time.</p></div>
+                    <form id="public-appointment-form" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div><label for="public-appointment-patient" class="label">Patient name</label><input id="public-appointment-patient" required maxlength="120" autocomplete="name" class="field"/></div>
+                        <div><label for="public-appointment-phone" class="label">Mobile number</label><input id="public-appointment-phone" type="tel" required maxlength="20" pattern="[+0-9() -]{7,20}" autocomplete="tel" placeholder="Contact number" class="field"/></div>
+                        <div><label for="public-appointment-department" class="label">Department / specialty</label><select id="public-appointment-department" required class="field"><option value="">Select a department</option></select></div>
+                        <div><label for="public-appointment-doctor" class="label">Doctor</label><select id="public-appointment-doctor" required disabled class="field"><option value="">Select a department first</option></select></div>
+                        <div class="sm:col-span-2"><label for="public-appointment-date" class="label">Preferred date and time</label><input id="public-appointment-date" type="datetime-local" required class="field"/></div>
+                        <div class="sm:col-span-2"><label for="public-appointment-reason" class="label">Short reason for visit (optional)</label><textarea id="public-appointment-reason" rows="2" maxlength="300" placeholder="Please avoid sharing sensitive medical details." class="field"></textarea></div>
+                        <div class="hidden" aria-hidden="true"><label for="public-appointment-website">Website</label><input id="public-appointment-website" tabindex="-1" autocomplete="off"/></div>
+                        <div class="sm:col-span-2 flex items-center justify-end gap-3 pt-4 mt-auto"><p id="public-appointment-status" class="text-sm text-gray-600 mr-auto" aria-live="polite"></p><button id="public-appointment-submit" type="submit" class="btn btn-primary">Send appointment request</button></div>
+                    </form>
+                    <p class="text-xs text-gray-500">This is a request, not a confirmed appointment. Please do not enter emergency or highly sensitive health information.</p>
+                </div>
+                        <div id="public-assistant-panel" class="hidden space-y-3 pt-2">
+                    <div id="public-assistant-messages" class="h-40 overflow-y-auto rounded-lg bg-gray-100 p-3 space-y-2 text-sm" aria-live="polite"></div>
                     <form id="public-assistant-form" class="flex gap-2">
-                        <input id="public-assistant-input" maxlength="500" required class="min-w-0 flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm" placeholder="Ask about clinic services or appointments"/>
-                        <button class="bg-blue-600 text-white rounded-lg px-3 py-2 text-sm font-semibold">Send</button>
+                        <input id="public-assistant-input" maxlength="500" required aria-label="Your question" class="field" placeholder="Ask about clinic services or appointments"/>
+                        <button type="submit" class="btn btn-primary">Send</button>
                     </form>
                     <p class="text-xs text-gray-500">Do not share patient details or medical information here. This assistant does not give medical advice.</p>
                 </div>
-            </div>
-            <div class="pt-3 border-t border-gray-100">
-                <button type="button" id="public-booking-toggle" class="w-full py-2 px-4 rounded-lg border border-blue-200 text-blue-700 hover:bg-blue-50 font-semibold">Book an appointment without logging in</button>
-                <div id="public-booking-panel" class="hidden mt-4 p-5 rounded-lg bg-blue-50/70 border border-blue-100 space-y-4">
-                    <div><h3 class="text-lg font-semibold text-gray-800">Patient appointment booking</h3><p class="text-sm text-gray-600">Submit a request to the clinic. The reception team will contact you to confirm availability.</p></div>
-                    <form id="public-appointment-form" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div><label for="public-appointment-patient" class="block text-sm font-medium text-gray-700 mb-1">Patient name</label><input id="public-appointment-patient" required maxlength="120" autocomplete="name" class="w-full px-3 py-2 border border-gray-300 rounded-lg"/></div>
-                        <div><label for="public-appointment-phone" class="block text-sm font-medium text-gray-700 mb-1">Mobile number</label><input id="public-appointment-phone" type="tel" required maxlength="20" pattern="[+0-9() -]{7,20}" autocomplete="tel" placeholder="Contact number" class="w-full px-3 py-2 border border-gray-300 rounded-lg"/></div>
-                        <div><label for="public-appointment-department" class="block text-sm font-medium text-gray-700 mb-1">Department / specialty</label><select id="public-appointment-department" required class="w-full px-3 py-2 border border-gray-300 rounded-lg"><option value="">Select a department</option></select></div>
-                        <div><label for="public-appointment-doctor" class="block text-sm font-medium text-gray-700 mb-1">Doctor</label><select id="public-appointment-doctor" required disabled class="w-full px-3 py-2 border border-gray-300 rounded-lg"><option value="">Select a department first</option></select></div>
-                        <div class="sm:col-span-2"><label for="public-appointment-date" class="block text-sm font-medium text-gray-700 mb-1">Preferred date and time</label><input id="public-appointment-date" type="datetime-local" required class="w-full px-3 py-2 border border-gray-300 rounded-lg"/></div>
-                        <div class="sm:col-span-2"><label for="public-appointment-reason" class="block text-sm font-medium text-gray-700 mb-1">Short reason for visit (optional)</label><textarea id="public-appointment-reason" rows="2" maxlength="300" placeholder="Please avoid sharing sensitive medical details." class="w-full px-3 py-2 border border-gray-300 rounded-lg"></textarea></div>
-                        <div class="hidden" aria-hidden="true"><label for="public-appointment-website">Website</label><input id="public-appointment-website" tabindex="-1" autocomplete="off"/></div>
-                        <div class="sm:col-span-2 flex flex-wrap items-center gap-3"><button id="public-appointment-submit" type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg">Send appointment request</button><p id="public-appointment-status" class="text-sm text-gray-600" aria-live="polite"></p></div>
-                    </form>
-                    <p class="text-xs text-gray-500">This is a request, not a confirmed appointment. Please do not enter emergency or highly sensitive health information.</p>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div id="main-app" class="hidden flex h-screen bg-gray-100 dark:bg-gray-900">
-        <div class="w-64 bg-gradient-to-b from-gray-800 to-gray-900 text-white flex flex-col flex-shrink-0 h-screen">
-            <div class="h-16 flex items-center justify-center text-xl font-bold border-b border-gray-700 flex-shrink-0 sticky top-0 bg-gradient-to-b from-gray-800 to-gray-900 z-10">Jabalpur Clinic Portal</div>
-            <nav id="sidebar-nav" class="flex-1 px-4 py-4 space-y-2 overflow-y-auto">
-                <button type="button" data-page="dashboard" class="nav-button w-full flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition duration-150 ease-in-out group text-gray-300 hover:bg-gray-700 hover:text-white"><img loading="lazy" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/layout-dashboard.svg" alt="Dashboard" class="nav-icon mr-3 flex-shrink-0 h-5 w-5 filter brightness-50 group-hover:brightness-100"/><span>Dashboard</span></button>
-                <button type="button" data-page="patients" class="nav-button w-full flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition duration-150 ease-in-out group text-gray-300 hover:bg-gray-700 hover:text-white"><img loading="lazy" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/users.svg" alt="Patients" class="nav-icon mr-3 flex-shrink-0 h-5 w-5 filter brightness-50 group-hover:brightness-100"/><span>Patients</span></button>
-                <button type="button" data-page="appointments" class="nav-button w-full flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition duration-150 ease-in-out group text-gray-300 hover:bg-gray-700 hover:text-white"><img loading="lazy" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/calendar.svg" alt="Appointments" class="nav-icon mr-3 flex-shrink-0 h-5 w-5 filter brightness-50 group-hover:brightness-100"/><span>Appointments</span></button>
-                 <button type="button" data-page="billing" data-roles="Administrator,Staff" class="nav-button w-full flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition duration-150 ease-in-out group text-gray-300 hover:bg-gray-700 hover:text-white"><img loading="lazy" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/wallet.svg" alt="Billing" class="nav-icon mr-3 flex-shrink-0 h-5 w-5 filter brightness-50 group-hover:brightness-100"/><span>Billing</span></button>
-                 <button type="button" data-page="messages" class="nav-button w-full flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition duration-150 ease-in-out group text-gray-300 hover:bg-gray-700 hover:text-white"><img loading="lazy" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/message-square.svg" alt="Messages" class="nav-icon mr-3 flex-shrink-0 h-5 w-5 filter brightness-50 group-hover:brightness-100"/><span>Messages</span></button>
-                 <button type="button" data-page="assistant" class="nav-button w-full flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition duration-150 ease-in-out group text-gray-300 hover:bg-gray-700 hover:text-white"><img loading="lazy" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/message-circle.svg" alt="Clinic Assistant" class="nav-icon mr-3 flex-shrink-0 h-5 w-5 filter brightness-50 group-hover:brightness-100"/><span>Clinic Assistant</span></button>
-                 <button type="button" data-page="reports" data-roles="Administrator,Doctor" class="nav-button w-full flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition duration-150 ease-in-out group text-gray-300 hover:bg-gray-700 hover:text-white"><img loading="lazy" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/file-text.svg" alt="Reports" class="nav-icon mr-3 flex-shrink-0 h-5 w-5 filter brightness-50 group-hover:brightness-100"/><span>Reports</span></button>
-                 <button type="button" data-page="settings" class="nav-button w-full flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition duration-150 ease-in-out group text-gray-300 hover:bg-gray-700 hover:text-white"><img loading="lazy" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/settings.svg" alt="Settings" class="nav-icon mr-3 flex-shrink-0 h-5 w-5 filter brightness-50 group-hover:brightness-100"/><span>Settings</span></button>
+    <div id="main-app" class="mx-auto max-w-4xl shadow-xl hidden flex h-screen flex-col-reverse bg-gray-100 dark:bg-gray-900 md:flex-row">
+        <div class="shrink-0 bg-blue-900 text-white dark:bg-gray-950 md:flex md:w-60 md:flex-col">
+            <div class="hidden h-20 items-center gap-3 px-6 md:flex"><svg class="h-9 w-9 shrink-0" aria-hidden="true"><use href="#i-mark"/></svg><span class="text-lg font-semibold leading-tight [font-stretch:112%]">Jabalpur Clinic</span></div>
+            <nav id="sidebar-nav" aria-label="Main" class="flex gap-1 overflow-x-auto p-2 md:flex-1 md:flex-col md:overflow-y-auto md:px-3">
+                <button type="button" data-page="dashboard" class="nav-button flex shrink-0 flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors md:w-full md:flex-row md:gap-3 md:py-2.5 md:text-base"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="whitespace-nowrap">Dashboard</span></button>
+                <button type="button" data-page="patients" class="nav-button flex shrink-0 flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors md:w-full md:flex-row md:gap-3 md:py-2.5 md:text-base"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-users"/></svg><span class="whitespace-nowrap">Patients</span></button>
+                <button type="button" data-page="appointments" class="nav-button flex shrink-0 flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors md:w-full md:flex-row md:gap-3 md:py-2.5 md:text-base"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-calendar"/></svg><span class="whitespace-nowrap">Appointments</span></button>
+                <button type="button" data-page="billing" data-roles="Administrator,Staff" class="nav-button flex shrink-0 flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors md:w-full md:flex-row md:gap-3 md:py-2.5 md:text-base"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-wallet"/></svg><span class="whitespace-nowrap">Billing</span></button>
+                <button type="button" data-page="messages" class="nav-button flex shrink-0 flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors md:w-full md:flex-row md:gap-3 md:py-2.5 md:text-base"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-message-square"/></svg><span class="whitespace-nowrap">Messages</span></button>
+                <button type="button" data-page="assistant" class="nav-button flex shrink-0 flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors md:w-full md:flex-row md:gap-3 md:py-2.5 md:text-base"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-message-circle"/></svg><span class="whitespace-nowrap">Clinic Assistant</span></button>
+                <button type="button" data-page="reports" data-roles="Administrator,Doctor" class="nav-button flex shrink-0 flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors md:w-full md:flex-row md:gap-3 md:py-2.5 md:text-base"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-file-text"/></svg><span class="whitespace-nowrap">Reports</span></button>
+                <button type="button" data-page="settings" class="nav-button flex shrink-0 flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors md:w-full md:flex-row md:gap-3 md:py-2.5 md:text-base"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-settings"/></svg><span class="whitespace-nowrap">Settings</span></button>
             </nav>
-            <div class="px-4 py-4 border-t border-gray-700 flex-shrink-0 sticky bottom-0 bg-gradient-to-t from-gray-800 to-gray-900 z-10"><button type="button" id="logout-button" class="w-full flex items-center px-3 py-2.5 rounded-lg text-sm font-medium text-red-400 hover:bg-red-800 hover:text-white transition duration-150 ease-in-out group"><img loading="lazy" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/log-out.svg" alt="Logout" class="mr-3 flex-shrink-0 h-5 w-5 filter brightness-50 group-hover:brightness-0 group-hover:invert"/>Logout</button></div>
         </div>
 
-        <div class="flex-1 flex flex-col overflow-hidden">
-            <header class="h-16 bg-white dark:bg-gray-800 dark:border-gray-700 shadow-md flex items-center justify-between px-6 flex-shrink-0 border-b">
-                <div><span class="text-sm text-gray-500 dark:text-gray-400 font-medium">Jabalpur Clinic Portal</span></div>
-                <div class="flex items-center gap-4">
-                     <button type="button" id="dark-mode-toggle" data-testid="dark-mode-toggle" class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 dark:focus:ring-offset-gray-800" aria-label="Toggle dark mode">
-                        <img loading="lazy" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/sun.svg" alt="Light mode" class="w-5 h-5 block dark:hidden"/>
-                        <img loading="lazy" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/moon.svg" alt="Dark mode" class="w-5 h-5 hidden dark:block"/>
-                    </button>
-                    <button type="button" id="notification-button" data-testid="notification-button" class="relative text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 dark:focus:ring-offset-gray-800" title="Notifications" aria-label="View notifications">
-                        <img loading="lazy" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/bell.svg" alt="" class="w-5 h-5 pointer-events-none"/>
-                        <span id="notification-badge" data-testid="notification-badge" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-semibold rounded-full px-1.5 py-0.5 min-w-[18px] h-[18px] flex items-center justify-center border-2 border-white dark:border-gray-800 hidden" aria-live="polite">0</span>
-                    </button>
-                    <div class="flex items-center cursor-pointer group">
-                        <div id="user-avatar" class="w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center text-sm font-bold mr-2 border border-gray-300 dark:border-gray-600">?</div>
-                        <div class="text-sm">
-                            <span id="user-name" class="font-medium text-gray-800 dark:text-gray-200 block leading-tight">User Name</span>
-                            <span id="user-role" class="text-xs text-gray-500 dark:text-gray-400 block leading-tight">User Role</span>
-                        </div>
+        <div class="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+            <header class="flex h-16 shrink-0 items-center justify-between gap-4 border-b border-gray-200 bg-white px-4 dark:border-gray-700 dark:bg-gray-800 md:px-8">
+                <div class="flex min-w-0 items-center gap-3">
+                    <div id="user-avatar" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 font-semibold text-blue-800 dark:bg-blue-800 dark:text-blue-100">?</div>
+                    <div class="min-w-0 leading-tight">
+                        <span id="user-name" class="block truncate font-semibold text-gray-900 dark:text-gray-100">User Name</span>
+                        <span id="user-role" class="block text-sm text-gray-500 dark:text-gray-400">User Role</span>
                     </div>
+                </div>
+                <div class="flex items-center gap-1">
+                    <button type="button" id="dark-mode-toggle" data-testid="dark-mode-toggle" class="icon-btn" aria-label="Toggle dark mode"><span class="dark:hidden"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-moon"/></svg></span><span class="hidden dark:block"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-sun"/></svg></span></button>
+                    <button type="button" id="notification-button" data-testid="notification-button" class="icon-btn gap-1" title="Notifications" aria-label="View notifications"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-bell"/></svg><span id="notification-badge" data-testid="notification-badge" class="hidden rounded-full bg-red-700 px-1.5 text-xs font-semibold text-white" aria-live="polite">0</span></button>
+                    <button type="button" id="logout-button" class="icon-btn gap-2 font-medium" aria-label="Sign out"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-log-out"/></svg><span class="hidden sm:inline">Sign out</span></button>
                 </div>
             </header>
 
-            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 dark:bg-gray-900 p-6">
-                <div id="page-dashboard" class="page-content space-y-6">
-                    <h1 class="text-3xl font-semibold text-gray-800 dark:text-gray-100">Dashboard</h1><p class="text-gray-600 dark:text-gray-400">Welcome back! Here's a summary of your activities.</p><p id="dashboard-status" class="text-xs text-gray-500 dark:text-gray-400" aria-live="polite">Loading live clinic data…</p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow flex items-center justify-between"><div><p class="text-sm font-medium text-gray-500 dark:text-gray-400">Total Patients</p><p id="dashboard-total-patients" class="text-2xl font-semibold text-gray-800 dark:text-gray-100">—</p></div><div class="p-3 bg-blue-100 dark:bg-blue-900/50 rounded-full"><img loading="lazy" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/users.svg" alt="Users" class="w-6 h-6 text-blue-500 dark:text-blue-400"/></div></div>
-                        <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow flex items-center justify-between"><div><p class="text-sm font-medium text-gray-500 dark:text-gray-400">Appointments Today</p><p id="dashboard-today-appointments" class="text-2xl font-semibold text-gray-800 dark:text-gray-100">—</p></div><div class="p-3 bg-green-100 dark:bg-green-900/50 rounded-full"><img loading="lazy" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/clock.svg" alt="Clock" class="w-6 h-6 text-green-500 dark:text-green-400"/></div></div>
-                        <button type="button" data-page="appointments" class="page-link bg-white dark:bg-gray-800 p-4 rounded-lg shadow flex items-center justify-between text-left hover:bg-gray-50 dark:hover:bg-gray-700 hover:shadow-md cursor-pointer transition duration-150 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1"><div><p class="text-sm font-medium text-gray-500 dark:text-gray-400">Upcoming Appointments</p><p id="dashboard-upcoming-appointments" class="text-2xl font-semibold text-gray-800 dark:text-gray-100">—</p></div><div class="p-3 bg-purple-100 dark:bg-purple-900/50 rounded-full"><img loading="lazy" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/calendar.svg" alt="Calendar" class="w-6 h-6 text-purple-500 dark:text-purple-400"/></div></button>
-                        <button type="button" data-page="billing" data-roles="Administrator,Staff" class="page-link bg-white dark:bg-gray-800 p-4 rounded-lg shadow flex items-center justify-between text-left hover:bg-gray-50 dark:hover:bg-gray-700 hover:shadow-md cursor-pointer transition duration-150 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1"><div><p class="text-sm font-medium text-gray-500 dark:text-gray-400">Pending Bills</p><p id="dashboard-pending-invoices" class="text-2xl font-semibold text-gray-800 dark:text-gray-100">—</p></div><div class="p-3 bg-yellow-100 dark:bg-yellow-900/50 rounded-full"><img loading="lazy" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/wallet.svg" alt="Billing" class="w-6 h-6 text-yellow-500 dark:text-yellow-400"/></div></button>
+            <main class="flex-1 overflow-y-auto overflow-x-hidden p-4 md:p-8">
+                <div id="page-dashboard" class="page-content mx-auto max-w-6xl space-y-6">
+                    <div class="flex overflow-hidden rounded-2xl bg-blue-900 text-white">
+                        <div class="flex-1 p-6 md:p-8">
+                            <h1 id="dashboard-greeting" class="text-3xl font-semibold tracking-tight [font-stretch:112%] md:text-4xl">Dashboard</h1>
+                            <p id="dashboard-date" class="mt-1 text-lg text-blue-100"></p>
+                            <p id="dashboard-status" class="mt-6 text-sm text-blue-200" aria-live="polite">Loading clinic figures…</p>
+                        </div>
+                        <svg class="hidden w-2/5 sm:block" viewBox="0 380 800 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#gorge" width="800" height="1000"/></svg>
                     </div>
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                        <div class="lg:col-span-1 bg-white dark:bg-gray-800 p-6 rounded-lg shadow"><h2 class="text-xl font-semibold text-gray-700 dark:text-gray-200 mb-4">Upcoming Appointments</h2><ul id="dashboard-upcoming-list" class="space-y-3"><li class="text-sm text-gray-500">Loading appointments…</li></ul><button type="button" data-page="appointments" class="page-link mt-4 text-sm text-blue-600 dark:text-blue-400 hover:underline">View All Appointments</button></div>
-                        <div class="lg:col-span-2 bg-white dark:bg-gray-800 p-6 rounded-lg shadow" data-roles="Administrator,Doctor"><h2 class="text-xl font-semibold text-gray-700 dark:text-gray-200 mb-4">Key Metrics</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div class="rounded-lg bg-gray-50 dark:bg-gray-700/40 p-4"><p class="text-sm text-gray-500 dark:text-gray-400">New patients this month</p><p id="dashboard-new-patients" class="mt-1 text-2xl font-semibold text-gray-800 dark:text-gray-100">—</p></div><div class="rounded-lg bg-gray-50 dark:bg-gray-700/40 p-4"><p class="text-sm text-gray-500 dark:text-gray-400">Completed appointments</p><p id="dashboard-completed-appointments" class="mt-1 text-2xl font-semibold text-gray-800 dark:text-gray-100">—</p></div><div class="rounded-lg bg-gray-50 dark:bg-gray-700/40 p-4"><p class="text-sm text-gray-500 dark:text-gray-400">Paid invoices (total)</p><p id="dashboard-paid-amount" class="mt-1 text-2xl font-semibold text-gray-800 dark:text-gray-100">—</p></div><div class="rounded-lg bg-gray-50 dark:bg-gray-700/40 p-4"><p class="text-sm text-gray-500 dark:text-gray-400">Outstanding amount</p><p id="dashboard-pending-amount" class="mt-1 text-2xl font-semibold text-gray-800 dark:text-gray-100">—</p></div></div><button type="button" data-page="reports" class="page-link mt-4 text-sm text-blue-600 dark:text-blue-400 hover:underline">View Full Reports</button></div>
+                    <div class="panel flex flex-col divide-y divide-gray-200 overflow-hidden dark:divide-gray-700 sm:flex-row sm:divide-x sm:divide-y-0">
+                        <div class="flex flex-1 items-center justify-between gap-2 px-6 py-4 sm:flex-col sm:items-start sm:justify-start sm:gap-0 sm:py-5"><span class="block text-gray-600 dark:text-gray-300">Appointments today</span><span id="dashboard-today-appointments" class="display block text-3xl tabular-nums sm:mt-1 sm:text-4xl">—</span></div>
+                        <button type="button" data-page="appointments" class="page-link text-left transition-colors hover:bg-gray-50 dark:hover:bg-gray-700/50 flex flex-1 items-center justify-between gap-2 px-6 py-4 sm:flex-col sm:items-start sm:justify-start sm:gap-0 sm:py-5"><span class="block text-gray-600 dark:text-gray-300">Upcoming</span><span id="dashboard-upcoming-appointments" class="display block text-3xl tabular-nums sm:mt-1 sm:text-4xl">—</span></button>
+                        <div class="flex flex-1 items-center justify-between gap-2 px-6 py-4 sm:flex-col sm:items-start sm:justify-start sm:gap-0 sm:py-5"><span class="block text-gray-600 dark:text-gray-300">Patients</span><span id="dashboard-total-patients" class="display block text-3xl tabular-nums sm:mt-1 sm:text-4xl">—</span></div>
+                        <button type="button" data-page="billing" data-roles="Administrator,Staff" class="page-link text-left transition-colors hover:bg-gray-50 dark:hover:bg-gray-700/50 flex flex-1 items-center justify-between gap-2 px-6 py-4 sm:flex-col sm:items-start sm:justify-start sm:gap-0 sm:py-5"><span class="block text-gray-600 dark:text-gray-300">Unpaid bills</span><span id="dashboard-pending-invoices" class="display block text-3xl tabular-nums sm:mt-1 sm:text-4xl">—</span></button>
+                    </div>
+                    <div class="flex flex-col gap-6 lg:flex-row">
+                        <section class="panel p-6 lg:flex-[3]">
+                            <div class="flex items-center justify-between gap-4"><h2 class="display text-xl">Next appointments</h2><button type="button" data-page="appointments" class="page-link link">View all</button></div>
+                            <ul id="dashboard-upcoming-list" class="mt-3 divide-y divide-gray-200 dark:divide-gray-700"><li class="py-3 text-gray-500 dark:text-gray-400">Loading appointments…</li></ul>
+                        </section>
+                        <section class="panel p-6 lg:flex-[2]" data-roles="Administrator,Doctor">
+                            <h2 class="display text-xl">Billing and activity</h2>
+                            <div id="dashboard-paid-bar" class="mt-4 flex h-3 overflow-hidden rounded-full bg-amber-300 dark:bg-amber-500" aria-hidden="true"><div class="bg-blue-600 dark:bg-blue-400"></div></div>
+                            <dl class="mt-2 divide-y divide-gray-200 dark:divide-gray-700">
+                                <div class="flex items-baseline justify-between gap-4 py-3"><dt class="text-gray-600 dark:text-gray-300"><span class="mr-2 inline-block h-2.5 w-2.5 rounded-full bg-blue-600 dark:bg-blue-400"></span>Collected</dt><dd id="dashboard-paid-amount" class="text-xl font-semibold tabular-nums text-gray-900 dark:text-gray-50">—</dd></div><div class="flex items-baseline justify-between gap-4 py-3"><dt class="text-gray-600 dark:text-gray-300"><span class="mr-2 inline-block h-2.5 w-2.5 rounded-full bg-amber-300 dark:bg-amber-500"></span>Outstanding</dt><dd id="dashboard-pending-amount" class="text-xl font-semibold tabular-nums text-gray-900 dark:text-gray-50">—</dd></div><div class="flex items-baseline justify-between gap-4 py-3"><dt class="text-gray-600 dark:text-gray-300">New patients this month</dt><dd id="dashboard-new-patients" class="text-xl font-semibold tabular-nums text-gray-900 dark:text-gray-50">—</dd></div><div class="flex items-baseline justify-between gap-4 py-3"><dt class="text-gray-600 dark:text-gray-300">Completed appointments</dt><dd id="dashboard-completed-appointments" class="text-xl font-semibold tabular-nums text-gray-900 dark:text-gray-50">—</dd></div>
+                            </dl>
+                            <button type="button" data-page="reports" class="page-link link mt-3">Summarize a report</button>
+                        </section>
                     </div>
                 </div>
 
-                <div id="page-patients" class="page-content hidden space-y-6">
-                    <div class="flex justify-between items-center"><h1 class="text-3xl font-semibold text-gray-800 dark:text-gray-100">Patient Records</h1><button type="button" id="add-patient-button" data-testid="add-patient-button" data-roles="Administrator,Staff" class="flex items-center bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg shadow transition duration-150"><img loading="lazy" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/plus-circle.svg" alt="Add" class="w-5 h-5 mr-2 invert brightness-0"/> Add New Patient</button></div>
-                    <div class="relative"><input id="patient-search" type="search" placeholder="Search patients by name or ID..." class="w-full px-4 py-2 pl-10 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"/><img loading="lazy" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/search.svg" alt="Search" class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500"/></div><p id="patient-status" class="text-sm text-gray-500 dark:text-gray-400" aria-live="polite"></p>
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow overflow-x-auto">
-                        <table class="w-full min-w-max text-left text-sm">
-                            <thead><tr class="border-b dark:border-gray-700 bg-gray-50 dark:bg-gray-700/50"><th class="p-3 font-semibold text-gray-600 dark:text-gray-300">Patient ID</th><th class="p-3 font-semibold text-gray-600 dark:text-gray-300">Name</th><th class="p-3 font-semibold text-gray-600 dark:text-gray-300">Date of Birth</th><th class="p-3 font-semibold text-gray-600 dark:text-gray-300">Gender</th><th class="p-3 font-semibold text-gray-600 dark:text-gray-300">Contact</th><th class="p-3 font-semibold text-gray-600 dark:text-gray-300">Actions</th></tr></thead>
+                <div id="page-patients" class="page-content hidden mx-auto max-w-6xl space-y-6">
+                    <div class="flex justify-between items-center"><h1 class="display text-3xl">Patients</h1><button type="button" id="add-patient-button" data-testid="add-patient-button" data-roles="Administrator,Staff" class="btn btn-primary"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-circle-plus"/></svg>Add patient</button></div>
+                    <div class="flex items-center gap-3 rounded-lg border border-gray-300 bg-white px-3 text-gray-500 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/30 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-400"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-search"/></svg><input id="patient-search" type="search" aria-label="Search patients" placeholder="Search by name or patient ID" class="w-full bg-transparent py-2.5 text-gray-900 placeholder:text-gray-500 focus:outline-none dark:text-gray-100 dark:placeholder:text-gray-400"/></div><p id="patient-status" class="text-sm text-gray-500 dark:text-gray-400" aria-live="polite"></p>
+                    <div class="panel p-6 overflow-x-auto">
+                        <table class="w-full min-w-max text-left">
+                            <thead><tr class="border-b border-gray-200 dark:border-gray-700"><th class="p-3">Patient ID</th><th class="p-3">Name</th><th class="p-3">Date of Birth</th><th class="p-3">Gender</th><th class="p-3">Contact</th><th class="p-3">Actions</th></tr></thead>
                             <tbody id="patient-table-body"><tr><td colspan="6" class="p-4 text-center text-gray-500">Sign in to load patient records.</td></tr></tbody>
                         </table>
                     </div>
                 </div>
 
-                <div id="page-appointments" class="page-content hidden space-y-6">
-                    <div><h1 class="text-3xl font-semibold text-gray-800 dark:text-gray-100">Appointments</h1><p class="text-gray-500 dark:text-gray-400 mt-1">Create and manage appointment requests.</p></div>
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow" data-roles="Administrator,Staff">
-                        <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">New appointment request</h2>
+                <div id="page-appointments" class="page-content hidden mx-auto max-w-6xl space-y-6">
+                    <div><h1 class="display text-3xl">Appointments</h1><p class="text-gray-500 dark:text-gray-400 mt-1">Create and manage appointment requests.</p></div>
+                    <div class="panel p-6" data-roles="Administrator,Staff">
+                        <h2 class="display text-xl mb-4">New appointment request</h2>
                         <form id="appointment-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div><label for="appointment-patient" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Patient name</label><input id="appointment-patient" required maxlength="120" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg"/></div>
-                            <div><label for="appointment-doctor" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Choose doctor</label><select id="appointment-doctor" required disabled class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg"><option value="">Select a department first</option></select></div>
-                            <div><label for="appointment-department" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Choose department / specialty</label><select id="appointment-department" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg"><option value="">Select a department</option></select><p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Select a department to see doctors who specialise in that area.</p></div>
-                            <div><label for="appointment-date" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Date and time</label><input id="appointment-date" type="datetime-local" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg"/></div>
-                            <div class="md:col-span-2"><label for="appointment-reason" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Reason / notes (avoid sensitive details)</label><textarea id="appointment-reason" rows="2" maxlength="500" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg"></textarea></div>
-                            <div class="md:col-span-2 flex items-center gap-3"><button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg">Create request</button><p id="appointment-status-message" class="text-sm text-gray-500" aria-live="polite"></p></div>
+                            <div><label for="appointment-patient" class="label">Patient name</label><input id="appointment-patient" required maxlength="120" class="field"/></div>
+                            <div><label for="appointment-doctor" class="label">Choose doctor</label><select id="appointment-doctor" required disabled class="field"><option value="">Select a department first</option></select></div>
+                            <div><label for="appointment-department" class="label">Choose department / specialty</label><select id="appointment-department" required class="field"><option value="">Select a department</option></select><p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Select a department to see doctors who specialise in that area.</p></div>
+                            <div><label for="appointment-date" class="label">Date and time</label><input id="appointment-date" type="datetime-local" required class="field"/></div>
+                            <div class="md:col-span-2"><label for="appointment-reason" class="label">Reason / notes (avoid sensitive details)</label><textarea id="appointment-reason" rows="2" maxlength="500" class="field"></textarea></div>
+                            <div class="md:col-span-2 flex items-center justify-end gap-3 pt-4 mt-auto"><p id="appointment-status-message" class="mr-auto text-sm text-gray-500" aria-live="polite"></p><button type="submit" class="btn btn-primary">Create request</button></div>
                         </form>
                     </div>
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow"><h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">Appointment records</h2><div class="overflow-x-auto"><table class="w-full text-sm text-left"><thead class="bg-gray-50 dark:bg-gray-700/50 text-gray-600 dark:text-gray-300"><tr><th class="p-3">Patient</th><th class="p-3">Contact</th><th class="p-3">Doctor</th><th class="p-3">Department</th><th class="p-3">Date / time</th><th class="p-3">Status</th><th class="p-3">Action</th></tr></thead><tbody id="appointment-table-body"><tr><td colspan="7" class="p-4 text-center text-gray-500">Sign in to load appointments.</td></tr></tbody></table></div></div>
+                    <div class="panel p-6"><h2 class="display text-xl mb-4">Appointment records</h2><div class="overflow-x-auto"><table class="w-full text-left"><thead class="border-b border-gray-200 dark:border-gray-700"><tr><th class="p-3">Patient</th><th class="p-3">Contact</th><th class="p-3">Doctor</th><th class="p-3">Department</th><th class="p-3">Date / time</th><th class="p-3">Status</th><th class="p-3">Action</th></tr></thead><tbody id="appointment-table-body"><tr><td colspan="7" class="p-4 text-center text-gray-500">Sign in to load appointments.</td></tr></tbody></table></div></div>
                 </div>
 
-                <div id="page-billing" class="page-content hidden space-y-6" data-roles="Administrator,Staff">
-                    <div><h1 class="text-3xl font-semibold text-gray-800 dark:text-gray-100">Billing &amp; Invoices</h1><p class="text-gray-500 dark:text-gray-400 mt-1">Manage clinic invoices in Indian Rupees (INR).</p></div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div class="bg-white dark:bg-gray-800 p-5 rounded-lg shadow"><p class="text-sm text-gray-500 dark:text-gray-400">Total invoiced</p><p id="billing-total" class="text-2xl font-semibold text-gray-900 dark:text-gray-100 mt-1">₹0.00</p></div>
-                        <div class="bg-white dark:bg-gray-800 p-5 rounded-lg shadow"><p class="text-sm text-gray-500 dark:text-gray-400">Pending</p><p id="billing-pending" class="text-2xl font-semibold text-amber-600 mt-1">₹0.00</p></div>
-                        <div class="bg-white dark:bg-gray-800 p-5 rounded-lg shadow"><p class="text-sm text-gray-500 dark:text-gray-400">Paid</p><p id="billing-paid" class="text-2xl font-semibold text-green-600 mt-1">₹0.00</p></div>
-                    </div>
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
-                        <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">Create invoice</h2>
-                        <form id="invoice-form" class="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
-                            <div><label for="invoice-patient" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Patient name</label><input id="invoice-patient" required maxlength="80" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg" placeholder="Patient name"/></div>
-                            <div><label for="invoice-service" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Service</label><input id="invoice-service" required maxlength="100" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg" placeholder="Consultation / test"/></div>
-                            <div><label for="invoice-amount" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Amount (₹)</label><input id="invoice-amount" type="number" required min="0.01" step="0.01" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg" placeholder="0.00"/></div>
-                            <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg">Add invoice</button>
+                <div id="page-billing" class="page-content hidden mx-auto max-w-6xl space-y-6" data-roles="Administrator,Staff">
+                    <div><h1 class="display text-3xl">Billing</h1><p class="text-gray-500 dark:text-gray-400 mt-1">Manage clinic invoices in Indian Rupees (INR).</p></div>
+                    <div class="panel flex flex-col divide-y divide-gray-200 dark:divide-gray-700 sm:flex-row sm:divide-x sm:divide-y-0"><div class="flex-1 px-6 py-4"><p class="text-gray-600 dark:text-gray-300">Total invoiced</p><p id="billing-total" class="display mt-1 text-3xl tabular-nums">₹0.00</p></div><div class="flex-1 px-6 py-4"><p class="text-gray-600 dark:text-gray-300">Outstanding</p><p id="billing-pending" class="display mt-1 text-3xl tabular-nums">₹0.00</p></div><div class="flex-1 px-6 py-4"><p class="text-gray-600 dark:text-gray-300">Paid</p><p id="billing-paid" class="display mt-1 text-3xl tabular-nums">₹0.00</p></div></div>
+                    <div class="panel p-6">
+                        <h2 class="display text-xl mb-4">Create invoice</h2>
+                        <form id="invoice-form" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div><label for="invoice-patient" class="label">Patient name</label><input id="invoice-patient" required maxlength="80" class="field" placeholder="Patient name"/></div>
+                            <div><label for="invoice-service" class="label">Service</label><input id="invoice-service" required maxlength="100" class="field" placeholder="Consultation / test"/></div>
+                            <div><label for="invoice-amount" class="label">Amount (₹)</label><input id="invoice-amount" type="number" required min="0.01" step="0.01" class="field" placeholder="0.00"/></div>
+                            <div class="md:col-span-3 flex items-center justify-end gap-3 pt-4 mt-auto"><p id="invoice-status" class="mr-auto text-sm text-gray-500 dark:text-gray-400" aria-live="polite"></p><button type="submit" class="btn btn-primary">Add invoice</button></div>
                         </form>
-                        <p id="invoice-status" class="text-sm mt-3 text-gray-500 dark:text-gray-400" aria-live="polite"></p>
                     </div>
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
-                        <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">Recent invoices</h2>
-                        <div class="overflow-x-auto"><table class="w-full text-sm text-left">
-                            <thead class="bg-gray-50 dark:bg-gray-700/50 text-gray-600 dark:text-gray-300"><tr><th class="p-3">Invoice</th><th class="p-3">Patient</th><th class="p-3">Service</th><th class="p-3">Date</th><th class="p-3 text-right">Amount</th><th class="p-3">Status</th><th class="p-3">Action</th></tr></thead>
+                    <div class="panel p-6">
+                        <h2 class="display text-xl mb-4">Recent invoices</h2>
+                        <div class="overflow-x-auto"><table class="w-full text-left">
+                            <thead class="border-b border-gray-200 dark:border-gray-700"><tr><th class="p-3">Invoice</th><th class="p-3">Patient</th><th class="p-3">Service</th><th class="p-3">Date</th><th class="p-3 text-right">Amount</th><th class="p-3">Status</th><th class="p-3">Action</th></tr></thead>
                             <tbody id="invoice-table-body" class="divide-y divide-gray-100 dark:divide-gray-700"></tbody>
                         </table></div>
                     </div>
-                    <p class="text-xs text-amber-700 dark:text-amber-300">Invoices are stored in the clinic database. Confirm all payment entries against the official payment record.</p>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Invoices are stored in the clinic database. Confirm all payment entries against the official payment record.</p>
                 </div>
 
-                <div id="page-messages" class="page-content hidden space-y-6">
-                    <div><h1 class="text-3xl font-semibold text-gray-800 dark:text-gray-100">Internal Messages</h1><p class="text-gray-500 dark:text-gray-400 mt-1">Secure, staff-only messages stored in the clinic database.</p><p id="messages-status" class="text-xs text-gray-500 dark:text-gray-400 mt-1" aria-live="polite"></p></div>
+                <div id="page-messages" class="page-content hidden mx-auto max-w-6xl space-y-6">
+                    <div><h1 class="display text-3xl">Messages</h1><p class="text-gray-500 dark:text-gray-400 mt-1">Secure, staff-only messages stored in the clinic database.</p><p id="messages-status" class="text-xs text-gray-500 dark:text-gray-400 mt-1" aria-live="polite"></p></div>
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                        <section class="lg:col-span-1 bg-white dark:bg-gray-800 p-5 rounded-lg shadow space-y-4">
-                            <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Compose message</h2>
+                        <section class="lg:col-span-1 panel p-5 space-y-4">
+                            <h2 class="display text-xl">Compose message</h2>
                             <form id="internal-message-form" class="space-y-3">
-                                <div><label for="message-recipient" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Send to staff member</label><select id="message-recipient" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg"><option value="">Loading staff list…</option></select></div>
-                                <div><label for="message-subject" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Subject</label><input id="message-subject" required maxlength="120" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg" placeholder="Message subject"/></div>
-                                <div><label for="message-body" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Message</label><textarea id="message-body" required maxlength="4000" rows="6" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg" placeholder="Write your message…"></textarea><p class="text-xs text-gray-500">Do not use internal messages for emergencies or share unnecessary patient-identifying information.</p></div>
-                                <button id="message-send-button" type="submit" class="w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg">Send securely</button>
+                                <div><label for="message-recipient" class="label">Send to staff member</label><select id="message-recipient" required class="field"><option value="">Loading staff list…</option></select></div>
+                                <div><label for="message-subject" class="label">Subject</label><input id="message-subject" required maxlength="120" class="field" placeholder="Message subject"/></div>
+                                <div><label for="message-body" class="label">Message</label><textarea id="message-body" required maxlength="4000" rows="6" class="field" placeholder="Write your message…"></textarea><p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Do not use internal messages for emergencies or share unnecessary patient-identifying information.</p></div>
+                                <button id="message-send-button" type="submit" class="btn btn-primary w-full">Send securely</button>
                             </form>
                         </section>
-                        <section class="lg:col-span-2 bg-white dark:bg-gray-800 p-5 rounded-lg shadow space-y-4">
-                            <div class="flex flex-wrap items-center justify-between gap-3"><h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Your messages</h2><div class="flex gap-2"><button type="button" id="messages-inbox-tab" class="px-3 py-1.5 text-sm rounded-lg bg-blue-600 text-white">Inbox</button><button type="button" id="messages-sent-tab" class="px-3 py-1.5 text-sm rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200">Sent</button><button type="button" id="messages-refresh" class="px-3 py-1.5 text-sm rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200">Refresh</button></div></div>
+                        <section class="lg:col-span-2 panel p-5 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-3"><h2 class="display text-xl">Your messages</h2><div class="flex gap-2"><button type="button" id="messages-inbox-tab" class="btn btn-quiet px-3 py-1.5 text-sm !bg-blue-600 !text-white">Inbox</button><button type="button" id="messages-sent-tab" class="btn btn-quiet px-3 py-1.5 text-sm">Sent</button><button type="button" id="messages-refresh" class="btn btn-quiet px-3 py-1.5 text-sm">Refresh</button></div></div>
                             <div id="messages-list" class="space-y-3" aria-live="polite"><p class="text-sm text-gray-500">Sign in to load messages.</p></div>
                         </section>
                     </div>
                     <p class="text-xs text-gray-500 dark:text-gray-400">Messages are restricted to authenticated clinic accounts and encrypted before storage. This feature is for internal administrative communication, not emergency response or a substitute for an approved clinical messaging system.</p>
                 </div>
 
-                <div id="page-assistant" class="page-content hidden space-y-6">
-                    <div><h1 class="text-3xl font-semibold text-gray-800 dark:text-gray-100">Clinic Help Assistant</h1><p class="text-gray-500 dark:text-gray-400 mt-1">Answers common administrative questions about the clinic portal.</p></div>
-                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
+                <div id="page-assistant" class="page-content hidden mx-auto max-w-6xl space-y-6">
+                    <div><h1 class="display text-3xl">Clinic assistant</h1><p class="text-gray-500 dark:text-gray-400 mt-1">Answers common administrative questions about the clinic portal.</p></div>
+                    <div class="panel overflow-hidden">
                         <div class="p-4 border-b border-gray-200 dark:border-gray-700"><p class="font-semibold text-gray-800 dark:text-gray-100">Jabalpur Clinic Support</p><p class="text-xs text-gray-500 dark:text-gray-400">FAQ assistant · No medical diagnosis</p></div>
                         <div id="assistant-messages" class="p-4 space-y-3 h-80 overflow-y-auto bg-gray-50 dark:bg-gray-900" aria-live="polite"></div>
                         <div class="px-4 pt-3 flex flex-wrap gap-2">
@@ -235,149 +216,157 @@
                             <button type="button" data-chat-question="What are the clinic timings?" class="text-xs px-3 py-1.5 rounded-full border border-blue-200 text-blue-700 dark:text-blue-300 dark:border-blue-800 hover:bg-blue-50 dark:hover:bg-blue-900/30">Clinic timings</button>
                         </div>
                         <form id="assistant-form" class="p-4 flex gap-2">
-                            <label for="assistant-input" class="sr-only">Ask the clinic assistant</label><input id="assistant-input" required maxlength="500" class="flex-1 min-w-0 px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg" placeholder="Type your clinic-related question..."/>
-                            <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg">Send</button>
+                            <label for="assistant-input" class="sr-only">Ask the clinic assistant</label><input id="assistant-input" required maxlength="500" class="field" placeholder="Type your clinic-related question..."/>
+                            <button type="submit" class="btn btn-primary">Send</button>
                         </form>
                     </div>
-                    <p class="text-xs text-amber-700 dark:text-amber-300">This first version uses a local FAQ, not a live generative-AI service. Verified clinic hours, address, doctor schedules and policies must be added before customer use. Do not share personal health information in chat.</p>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Answers cover general clinic questions only. Do not share personal health information in chat.</p>
                 </div>
 
-                <div id="page-reports" class="page-content hidden space-y-6" data-roles="Administrator,Doctor">
-                    <div><h1 class="text-3xl font-semibold text-gray-800 dark:text-gray-100">Reports &amp; Analytics</h1><p class="text-gray-500 dark:text-gray-400 mt-1">Create a structured overview from report text for clinician review.</p></div>
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow space-y-4">
-                        <div><h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Medical Report Summarizer</h2><p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Paste report text or upload a TXT, CSV or Markdown file. The tool extracts key statements, numeric result lines and explicitly flagged terms.</p></div>
-                        <div><label for="report-input" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Report text</label><textarea id="report-input" rows="10" class="w-full px-3 py-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg" placeholder="Paste the report text here..."></textarea></div>
-                        <div class="flex flex-wrap items-center gap-3"><input id="report-file" type="file" accept=".txt,.csv,.md,text/plain,text/csv,text/markdown" class="text-sm text-gray-600 dark:text-gray-300"/><button id="summarize-report-button" type="button" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg">Summarize with AI</button><button id="clear-report-button" type="button" class="px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 rounded-lg">Clear</button></div>
+                <div id="page-reports" class="page-content hidden mx-auto max-w-6xl space-y-6" data-roles="Administrator,Doctor">
+                    <div><h1 class="display text-3xl">Reports</h1><p class="text-gray-500 dark:text-gray-400 mt-1">Create a structured overview from report text for clinician review.</p></div>
+                    <div class="panel p-6 space-y-4">
+                        <div><h2 class="display text-xl">Summarize a medical report</h2><p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Paste report text or upload a TXT, CSV or Markdown file. The tool extracts key statements, numeric result lines and explicitly flagged terms.</p></div>
+                        <div><label for="report-input" class="label">Report text</label><textarea id="report-input" rows="10" class="field" placeholder="Paste the report text here..."></textarea></div>
+                        <input aria-label="Upload report file" id="report-file" type="file" accept=".txt,.csv,.md,text/plain,text/csv,text/markdown" class="text-sm text-gray-600 dark:text-gray-300"/>
                         <label class="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300"><input id="report-consent" type="checkbox" class="mt-1"/><span>I confirm this report has been de-identified, I am authorised to process it, and the clinic has approved sending it to the configured AI service.</span></label>
-                        <div id="report-summary-card" class="hidden border border-blue-200 dark:border-blue-900 rounded-lg p-4 bg-blue-50/60 dark:bg-blue-950/20"><h3 class="font-semibold text-gray-800 dark:text-gray-100 mb-2">Generated summary</h3><pre id="report-summary" class="whitespace-pre-wrap text-sm text-gray-700 dark:text-gray-200 font-sans"></pre></div>
-                        <p id="report-summary-status" class="text-sm text-gray-500 dark:text-gray-400" aria-live="polite"></p>
+                        <div class="flex items-center justify-end gap-3 pt-4 mt-auto"><p id="report-summary-status" class="mr-auto text-sm text-gray-500 dark:text-gray-400" aria-live="polite"></p><button id="clear-report-button" type="button" class="btn btn-quiet">Clear</button><button id="summarize-report-button" type="button" class="btn btn-primary">Summarize with AI</button></div>
+                            <div id="report-summary-card" class="hidden border border-blue-200 dark:border-blue-900 rounded-lg p-4 bg-blue-50/60 dark:bg-blue-950/20"><h3 class="font-semibold text-gray-800 dark:text-gray-100 mb-2">Generated summary</h3><pre id="report-summary" class="whitespace-pre-wrap text-sm text-gray-700 dark:text-gray-200 font-sans"></pre></div>
                     </div>
-                    <p class="text-xs text-amber-700 dark:text-amber-300">AI summaries are draft assistance only. Remove names, addresses, phone numbers, IDs and other identifiers before submitting. A qualified doctor must verify the original report, values, units, reference ranges and clinical context.</p>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">AI summaries are draft assistance only. Remove names, addresses, phone numbers, IDs and other identifiers before submitting. A qualified doctor must verify the original report, values, units, reference ranges and clinical context.</p>
                 </div>
 
-                <div id="page-settings" class="page-content hidden space-y-6">
-                    <h1 class="text-3xl font-semibold text-gray-800 dark:text-gray-100">Settings</h1>
+                <div id="page-settings" class="page-content hidden mx-auto max-w-6xl space-y-6">
+                    <h1 class="display text-3xl">Settings</h1>
                     <p class="text-gray-500 dark:text-gray-400">Manage your preferences.</p>
 
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
-                        <h2 class="text-xl font-semibold text-gray-700 dark:text-gray-200 mb-4">User Profile</h2>
+                    <div class="panel p-6">
+                        <h2 class="display text-xl mb-4">Your profile</h2>
                         <form id="profile-form" class="space-y-4">
                             <div>
-                                <label for="profile-name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Full Name</label>
-                                <input type="text" id="profile-name" name="name" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500" required />
+                                <label for="profile-name" class="label">Full Name</label>
+                                <input type="text" id="profile-name" name="name" class="field" required />
                             </div>
                             <div class="border-t border-gray-200 dark:border-gray-700 pt-4 space-y-3">
                                 <h3 class="font-semibold text-gray-800 dark:text-gray-100">Change password</h3>
-                                <div><label for="profile-current-password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Current password</label><input type="password" id="profile-current-password" autocomplete="current-password" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg" placeholder="Enter current password"/></div>
-                                <div><label for="profile-new-password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">New password (at least 8 characters)</label><input type="password" id="profile-new-password" autocomplete="new-password" minlength="12" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg" placeholder="Choose a new password"/></div>
-                                <div><label for="profile-confirm-password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Confirm new password</label><input type="password" id="profile-confirm-password" autocomplete="new-password" minlength="12" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg" placeholder="Re-enter new password"/></div>
-                                <p class="text-xs text-amber-700 dark:text-amber-300">Password changes are securely hashed on the clinic server and apply to this account everywhere.</p>
+                                <div><label for="profile-current-password" class="label">Current password</label><input type="password" id="profile-current-password" autocomplete="current-password" class="field" placeholder="Enter current password"/></div>
+                                <div><label for="profile-new-password" class="label">New password (at least 12 characters)</label><input type="password" id="profile-new-password" autocomplete="new-password" minlength="12" class="field" placeholder="Choose a new password"/></div>
+                                <div><label for="profile-confirm-password" class="label">Confirm new password</label><input type="password" id="profile-confirm-password" autocomplete="new-password" minlength="12" class="field" placeholder="Re-enter new password"/></div>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Password changes are securely hashed on the clinic server and apply to this account everywhere.</p>
                             </div>
-                            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg shadow">Save Profile</button>
+                            <div class="flex items-center justify-end gap-3 pt-4 mt-auto"><button type="submit" class="btn btn-primary">Save profile</button></div>
                         </form>
                     </div>
 
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
-                        <h2 class="text-xl font-semibold text-gray-700 dark:text-gray-200 mb-4">Notifications</h2>
+                    <div class="panel p-6">
+                        <h2 class="display text-xl mb-4">Notifications</h2>
                         <label class="flex items-center">
                             <input type="checkbox" id="notify-app" class="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600" checked />
                             <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">In-app notifications</span>
                         </label>
                     </div>
 
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow" data-roles="Administrator">
-                        <h2 class="text-xl font-semibold text-gray-700 dark:text-gray-200 mb-4">User Management</h2>
-                        <form id="create-user-form" class="grid grid-cols-1 md:grid-cols-4 gap-3 items-end mb-5">
-                            <div><label for="new-user-username" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Username</label><input id="new-user-username" required maxlength="40" pattern="[a-zA-Z0-9._-]+" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg"/></div>
-                            <div><label for="new-user-name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Full name</label><input id="new-user-name" required maxlength="120" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg"/></div>
-                            <div><label for="new-user-role" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Role</label><select id="new-user-role" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg"><option>Doctor</option><option>Staff</option><option>Administrator</option></select></div>
-                            <div><label for="new-user-password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Initial password (12+ chars)</label><input id="new-user-password" type="password" required minlength="12" autocomplete="new-password" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg"/></div>
-                            <div class="md:col-span-4 flex items-center gap-3"><button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg">Create user</button><p id="create-user-status" aria-live="polite" class="text-sm text-gray-500"></p></div>
+                    <div class="panel p-6" data-roles="Administrator">
+                        <h2 class="display text-xl mb-4">Staff accounts</h2>
+                        <form id="create-user-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+                            <div><label for="new-user-username" class="label">Username</label><input id="new-user-username" required maxlength="40" pattern="[a-zA-Z0-9._-]+" class="field"/></div>
+                            <div><label for="new-user-name" class="label">Full name</label><input id="new-user-name" required maxlength="120" class="field"/></div>
+                            <div><label for="new-user-role" class="label">Role</label><select id="new-user-role" class="field"><option>Doctor</option><option>Staff</option><option>Administrator</option></select></div>
+                            <div><label for="new-user-password" class="label">Initial password (12+ chars)</label><input id="new-user-password" type="password" required minlength="12" autocomplete="new-password" class="field"/></div>
+                            <div class="sm:col-span-2 lg:col-span-4 flex items-center justify-end gap-3 pt-4 mt-auto"><p id="create-user-status" aria-live="polite" class="mr-auto text-sm text-gray-500"></p><button type="submit" class="btn btn-primary">Create user</button></div>
                         </form>
                         <div class="overflow-x-auto">
-                            <table class="w-full text-sm text-left">
-                                <thead class="bg-gray-50 dark:bg-gray-700/50"><tr class="border-b dark:border-gray-700"><th class="p-3 font-semibold text-gray-600 dark:text-gray-300">Username</th><th class="p-3 font-semibold text-gray-600 dark:text-gray-300">Name</th><th class="p-3 font-semibold text-gray-600 dark:text-gray-300">Role</th><th class="p-3 font-semibold text-gray-600 dark:text-gray-300">Status</th></tr></thead>
+                            <table class="w-full text-left">
+                                <thead class="border-b border-gray-200 dark:border-gray-700"><tr class="border-b dark:border-gray-700"><th class="p-3">Username</th><th class="p-3">Name</th><th class="p-3">Role</th><th class="p-3">Status</th></tr></thead>
                                 <tbody id="user-table-body" class="dark:text-gray-300"></tbody>
                             </table>
                         </div>
                     </div>
                     </div>
-                </div>
-                <div id="access-denied" class="page-content hidden text-center p-10 bg-white dark:bg-gray-800 rounded-lg shadow"><img loading="lazy" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/ban.svg" alt="Access Denied" class="w-12 h-12 text-red-400 mx-auto mb-4"/><h2 class="text-xl font-semibold text-gray-700 dark:text-gray-200">Access Denied</h2><p class="text-red-600 dark:text-red-400">You do not have permission to view this page.</p></div>
+                <div id="access-denied" class="page-content hidden text-center p-10 bg-white dark:bg-gray-800 rounded-lg shadow"><svg class="mx-auto mb-4 h-12 w-12 text-red-600 dark:text-red-400 shrink-0" aria-hidden="true"><use href="#i-ban"/></svg><h2 class="display text-xl">No access</h2><p class="text-red-600 dark:text-red-400">You do not have permission to view this page.</p></div>
             </main>
         </div>
     </div>
 
-    <div id="add-patient-modal" role="dialog" aria-modal="true" aria-labelledby="add-patient-modal-title" class="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm flex items-center justify-center z-50 p-4 hidden">
-        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
-            <div class="flex justify-between items-center p-4 border-b dark:border-gray-700 bg-gray-50 dark:bg-gray-700 rounded-t-lg flex-shrink-0"><h3 id="add-patient-modal-title" class="text-xl font-semibold text-gray-800 dark:text-gray-100">Add New Patient</h3><button type="button" class="modal-close-button text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 p-1 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors" aria-label="Close modal"><img loading="lazy" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/x-circle.svg" alt="Close" class="w-6 h-6 pointer-events-none"/></button></div>
+    <div id="add-patient-modal" role="dialog" aria-modal="true" aria-labelledby="add-patient-modal-title" class="fixed inset-0 bg-gray-950/70 backdrop-blur-sm flex items-center justify-center z-50 p-4 hidden">
+        <div class="panel shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="flex justify-between items-center p-4 border-b border-gray-200 px-6 dark:border-gray-700 shrink-0"><h3 id="add-patient-modal-title" class="display text-xl">Add patient</h3><button type="button" class="modal-close-button icon-btn" aria-label="Close modal"><svg class="w-6 h-6 pointer-events-none shrink-0" aria-hidden="true"><use href="#i-circle-x"/></svg></button></div>
             <div class="p-6 overflow-y-auto flex-grow">
                 <form id="add-patient-form" class="space-y-4">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div><label for="m-name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Full Name <span class="text-red-500">*</span></label><input type="text" id="m-name" name="name" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition duration-150 ease-in-out text-sm shadow-sm"/></div>
-                        <div><label for="m-dob" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Date of Birth <span class="text-red-500">*</span></label><input type="date" id="m-dob" name="dob" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition duration-150 ease-in-out text-sm shadow-sm"/></div>
-                        <div><label for="m-gender" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Gender <span class="text-red-500">*</span></label><select id="m-gender" name="gender" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition duration-150 ease-in-out text-sm shadow-sm bg-white dark:bg-gray-700 appearance-none"><option value="" disabled selected>Select Gender...</option><option value="Female">Female</option><option value="Male">Male</option><option value="Other">Other</option></select></div>
-                        <div><label for="m-contact" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Contact Number <span class="text-red-500">*</span></label><input type="tel" id="m-contact" name="contact" required placeholder="e.g., 9876543210" pattern="(\\+91[ -]?)?[6-9][0-9]{9}" title="Enter a valid Indian mobile number" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition duration-150 ease-in-out text-sm shadow-sm"/></div>
+                        <div><label for="m-name" class="label">Full Name <span class="text-red-500">*</span></label><input type="text" id="m-name" name="name" required class="field"/></div>
+                        <div><label for="m-dob" class="label">Date of Birth <span class="text-red-500">*</span></label><input type="date" id="m-dob" name="dob" required class="field"/></div>
+                        <div><label for="m-gender" class="label">Gender <span class="text-red-500">*</span></label><select id="m-gender" name="gender" required class="field"><option value="" disabled selected>Select Gender...</option><option value="Female">Female</option><option value="Male">Male</option><option value="Other">Other</option></select></div>
+                        <div><label for="m-contact" class="label">Contact Number <span class="text-red-500">*</span></label><input type="tel" id="m-contact" name="contact" required placeholder="e.g., 9876543210" pattern="(\\+91[ -]?)?[6-9][0-9]{9}" title="Enter a valid Indian mobile number" class="field"/></div>
                     </div>
-                    <div><label for="m-address" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Address</label><textarea id="m-address" name="address" rows="3" placeholder="Enter full address..." class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition duration-150 ease-in-out text-sm shadow-sm"></textarea></div>
-                    <div><label for="m-medicalHistory" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Medical History</label><textarea id="m-medicalHistory" name="medicalHistory" rows="3" placeholder="List conditions, allergies..." class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition duration-150 ease-in-out text-sm shadow-sm"></textarea></div>
+                    <div><label for="m-address" class="label">Address</label><textarea id="m-address" name="address" rows="3" placeholder="Enter full address..." class="field"></textarea></div>
+                    <div><label for="m-medicalHistory" class="label">Medical History</label><textarea id="m-medicalHistory" name="medicalHistory" rows="3" placeholder="List conditions, allergies..." class="field"></textarea></div>
                     <h4 class="text-md font-semibold text-gray-700 dark:text-gray-200 pt-4 border-t dark:border-gray-700 mt-4 mb-2">Insurance (Optional)</h4>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div><label for="m-insuranceProvider" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Provider</label><input type="text" id="m-insuranceProvider" name="insuranceProvider" placeholder="e.g., HealthCo" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition duration-150 ease-in-out text-sm shadow-sm"/></div>
-                        <div><label for="m-insurancePolicyId" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Policy ID</label><input type="text" id="m-insurancePolicyId" name="insurancePolicyId" placeholder="e.g., HC12345" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition duration-150 ease-in-out text-sm shadow-sm"/></div>
+                        <div><label for="m-insuranceProvider" class="label">Provider</label><input type="text" id="m-insuranceProvider" name="insuranceProvider" placeholder="e.g., HealthCo" class="field"/></div>
+                        <div><label for="m-insurancePolicyId" class="label">Policy ID</label><input type="text" id="m-insurancePolicyId" name="insurancePolicyId" placeholder="e.g., HC12345" class="field"/></div>
                     </div>
                     <div class="flex justify-end gap-3 pt-5 border-t dark:border-gray-700 mt-6">
-                        <button type="button" class="modal-close-button font-semibold rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 transition duration-150 ease-in-out inline-flex items-center justify-center bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 text-gray-800 dark:text-gray-100 focus:ring-gray-400 dark:focus:ring-gray-500 border border-gray-300 dark:border-gray-500 py-2 px-4 text-sm">Cancel</button>
-                        <button type="submit" class="font-semibold rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 transition duration-150 ease-in-out inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white focus:ring-blue-500 py-2 px-4 text-sm">Add Patient</button>
+                        <button type="button" class="modal-close-button btn btn-quiet">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add patient</button>
                     </div>
                 </form>
             </div>
         </div>
     </div>
 
-    <div id="edit-patient-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title" class="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm flex items-center justify-center z-50 p-4 hidden">
-        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
-            <div class="flex justify-between items-center p-4 border-b dark:border-gray-700 bg-gray-50 dark:bg-gray-700 rounded-t-lg flex-shrink-0"><h3 id="edit-modal-title" class="text-xl font-semibold text-gray-800 dark:text-gray-100">Edit Patient</h3><button type="button" class="modal-close-button text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 p-1 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors" aria-label="Close modal"><img loading="lazy" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/x-circle.svg" alt="Close" class="w-6 h-6 pointer-events-none"/></button></div>
+    <div id="edit-patient-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title" class="fixed inset-0 bg-gray-950/70 backdrop-blur-sm flex items-center justify-center z-50 p-4 hidden">
+        <div class="panel shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="flex justify-between items-center p-4 border-b border-gray-200 px-6 dark:border-gray-700 shrink-0"><h3 id="edit-modal-title" class="display text-xl">Edit Patient</h3><button type="button" class="modal-close-button icon-btn" aria-label="Close modal"><svg class="w-6 h-6 pointer-events-none shrink-0" aria-hidden="true"><use href="#i-circle-x"/></svg></button></div>
             <div class="p-6 overflow-y-auto flex-grow">
                 <form id="edit-patient-form" class="space-y-4">
                     <input type="hidden" id="edit-patient-id" name="patientId"/>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div><label for="edit-m-name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Full Name <span class="text-red-500">*</span></label><input type="text" id="edit-m-name" name="name" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition duration-150 ease-in-out text-sm shadow-sm"/></div>
-                        <div><label for="edit-m-dob" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Date of Birth <span class="text-red-500">*</span></label><input type="date" id="edit-m-dob" name="dob" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition duration-150 ease-in-out text-sm shadow-sm"/></div>
-                         <div><label for="edit-m-contact" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Contact Number <span class="text-red-500">*</span></label><input type="tel" id="edit-m-contact" name="contact" required placeholder="e.g., 9876543210" pattern="(\\+91[ -]?)?[6-9][0-9]{9}" title="Enter a valid Indian mobile number" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition duration-150 ease-in-out text-sm shadow-sm"/></div>
-                        <div><label for="edit-m-gender" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Gender</label><select id="edit-m-gender" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg"><option value="Female">Female</option><option value="Male">Male</option><option value="Other">Other</option></select></div>
-                        <div class="md:col-span-2"><label for="edit-m-address" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Address</label><textarea id="edit-m-address" rows="2" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg"></textarea></div>
-                        <div class="md:col-span-2"><label for="edit-m-medicalHistory" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Medical history</label><textarea id="edit-m-medicalHistory" rows="3" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg"></textarea></div>
+                        <div><label for="edit-m-name" class="label">Full Name <span class="text-red-500">*</span></label><input type="text" id="edit-m-name" name="name" required class="field"/></div>
+                        <div><label for="edit-m-dob" class="label">Date of Birth <span class="text-red-500">*</span></label><input type="date" id="edit-m-dob" name="dob" required class="field"/></div>
+                         <div><label for="edit-m-contact" class="label">Contact Number <span class="text-red-500">*</span></label><input type="tel" id="edit-m-contact" name="contact" required placeholder="e.g., 9876543210" pattern="(\\+91[ -]?)?[6-9][0-9]{9}" title="Enter a valid Indian mobile number" class="field"/></div>
+                        <div><label for="edit-m-gender" class="label">Gender</label><select id="edit-m-gender" class="field"><option value="Female">Female</option><option value="Male">Male</option><option value="Other">Other</option></select></div>
+                        <div class="md:col-span-2"><label for="edit-m-address" class="label">Address</label><textarea id="edit-m-address" rows="2" class="field"></textarea></div>
+                        <div class="md:col-span-2"><label for="edit-m-medicalHistory" class="label">Medical history</label><textarea id="edit-m-medicalHistory" rows="3" class="field"></textarea></div>
                     </div>
-                     <p class="text-sm text-gray-500 dark:text-gray-400 italic"> (Other fields omitted for brevity - structure is same as Add Patient form) </p>
                     <div class="flex justify-end gap-3 pt-5 border-t dark:border-gray-700 mt-6">
-                        <button type="button" class="modal-close-button font-semibold rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 transition duration-150 ease-in-out inline-flex items-center justify-center bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 text-gray-800 dark:text-gray-100 focus:ring-gray-400 dark:focus:ring-gray-500 border border-gray-300 dark:border-gray-500 py-2 px-4 text-sm">Cancel</button>
-                        <button type="submit" class="font-semibold rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 transition duration-150 ease-in-out inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white focus:ring-blue-500 py-2 px-4 text-sm">Save Changes</button>
+                        <button type="button" class="modal-close-button btn btn-quiet">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save changes</button>
                     </div>
                 </form>
             </div>
         </div>
     </div>
 
-    <div id="delete-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="delete-confirm-modal-title" class="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm flex items-center justify-center z-50 p-4 hidden">
-        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-md flex flex-col overflow-hidden">
-            <div class="flex justify-between items-center p-4 border-b dark:border-gray-700 bg-gray-50 dark:bg-gray-700 rounded-t-lg flex-shrink-0"><h3 id="delete-confirm-modal-title" class="text-lg font-semibold text-gray-800 dark:text-gray-100">Confirm Deletion</h3><button type="button" class="modal-close-button text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 p-1 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors" aria-label="Close modal"><img loading="lazy" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/x-circle.svg" alt="Close" class="w-6 h-6 pointer-events-none"/></button></div>
+    <div id="delete-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="delete-confirm-modal-title" class="fixed inset-0 bg-gray-950/70 backdrop-blur-sm flex items-center justify-center z-50 p-4 hidden">
+        <div class="panel shadow-xl w-full max-w-md flex flex-col overflow-hidden">
+            <div class="flex justify-between items-center p-4 border-b border-gray-200 px-6 dark:border-gray-700 shrink-0"><h3 id="delete-confirm-modal-title" class="display text-xl">Delete patient record?</h3><button type="button" class="modal-close-button icon-btn" aria-label="Close modal"><svg class="w-6 h-6 pointer-events-none shrink-0" aria-hidden="true"><use href="#i-circle-x"/></svg></button></div>
             <div class="p-6 overflow-y-auto flex-grow">
                 <p id="delete-confirm-message" class="text-gray-700 dark:text-gray-300 mb-4">Are you sure you want to delete this patient?</p>
                 <p class="text-sm text-red-600 dark:text-red-400 mb-4">This action cannot be undone.</p>
             </div>
-            <div class="flex justify-end gap-3 p-4 border-t dark:border-gray-700 mt-auto bg-gray-50 dark:bg-gray-700 rounded-b-lg">
-                <button type="button" class="modal-close-button font-semibold rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 transition duration-150 ease-in-out inline-flex items-center justify-center bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 text-gray-800 dark:text-gray-100 focus:ring-gray-400 dark:focus:ring-gray-500 border border-gray-300 dark:border-gray-500 py-2 px-4 text-sm">Cancel</button>
-                <button type="button" id="confirm-delete-button" data-testid="confirm-delete-button" class="font-semibold rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 transition duration-150 ease-in-out inline-flex items-center justify-center bg-red-600 hover:bg-red-700 text-white focus:ring-red-500 py-2 px-4 text-sm">Delete Patient</button>
+            <div class="flex justify-end gap-3 p-4 border-t dark:border-gray-700 mt-auto">
+                <button type="button" class="modal-close-button btn btn-quiet">Cancel</button>
+                <button type="button" id="confirm-delete-button" data-testid="confirm-delete-button" class="btn btn-danger">Delete patient</button>
             </div>
         </div>
     </div>
 
-    <div id="notification-modal" role="dialog" aria-modal="true" aria-labelledby="notification-modal-title" class="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm flex items-center justify-center z-50 p-4 hidden">
-        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-sm flex flex-col overflow-hidden">
-            <div class="flex justify-between items-center p-4 border-b dark:border-gray-700 bg-gray-50 dark:bg-gray-700 rounded-t-lg flex-shrink-0"><h3 id="notification-modal-title" class="text-lg font-semibold text-gray-800 dark:text-gray-100">Notifications</h3><button type="button" class="modal-close-button text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 p-1 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors" aria-label="Close modal"><img loading="lazy" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/x-circle.svg" alt="Close" class="w-6 h-6 pointer-events-none"/></button></div>
+    <div id="patient-view-modal" role="dialog" aria-modal="true" aria-labelledby="patient-view-modal-title" class="fixed inset-0 bg-gray-950/70 backdrop-blur-sm flex items-center justify-center z-50 p-4 hidden">
+        <div class="panel shadow-xl w-full max-w-lg flex flex-col overflow-hidden">
+            <div class="flex justify-between items-center p-4 border-b border-gray-200 px-6 dark:border-gray-700 shrink-0"><h3 id="patient-view-modal-title" class="display text-xl">Patient</h3><button type="button" class="modal-close-button icon-btn" aria-label="Close modal"><svg class="w-6 h-6 pointer-events-none shrink-0" aria-hidden="true"><use href="#i-circle-x"/></svg></button></div>
+            <div class="flex-grow overflow-y-auto p-6"><dl id="patient-view-details" class="divide-y divide-gray-200 dark:divide-gray-700"></dl></div>
+            <div class="flex items-center justify-end gap-3 border-t border-gray-200 p-4 mt-auto dark:border-gray-700"><button type="button" class="modal-close-button btn btn-quiet">Close</button></div>
+        </div>
+    </div>
+
+    <div id="toast" class="pointer-events-none fixed inset-x-0 bottom-24 z-50 flex justify-center px-4 md:bottom-6" role="status" aria-live="polite"></div>
+
+    <div id="notification-modal" role="dialog" aria-modal="true" aria-labelledby="notification-modal-title" class="fixed inset-0 bg-gray-950/70 backdrop-blur-sm flex items-center justify-center z-50 p-4 hidden">
+        <div class="panel shadow-xl w-full max-w-sm flex flex-col overflow-hidden">
+            <div class="flex justify-between items-center p-4 border-b border-gray-200 px-6 dark:border-gray-700 shrink-0"><h3 id="notification-modal-title" class="display text-xl">Notifications</h3><button type="button" class="modal-close-button icon-btn" aria-label="Close modal"><svg class="w-6 h-6 pointer-events-none shrink-0" aria-hidden="true"><use href="#i-circle-x"/></svg></button></div>
             <div class="p-6 overflow-y-auto flex-grow"><p class="text-center text-gray-600 dark:text-gray-300">There are no new notifications.</p></div>
-             <div class="flex justify-end gap-3 p-4 border-t dark:border-gray-700 mt-auto bg-gray-50 dark:bg-gray-700"><button type="button" class="modal-close-button font-semibold rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 transition duration-150 ease-in-out inline-flex items-center justify-center bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 text-gray-800 dark:text-gray-100 focus:ring-gray-400 dark:focus:ring-gray-500 border border-gray-300 dark:border-gray-500 py-1.5 px-3 text-xs">Close</button></div>
+             <div class="flex justify-end gap-3 p-4 border-t dark:border-gray-700 mt-auto"><button type="button" class="modal-close-button btn btn-quiet">Close</button></div>
         </div>
     </div>
 
@@ -422,7 +411,6 @@
         // ** NEW ** Settings Page Elements
         const profileForm = document.getElementById('profile-form');
         const notifyAppCheckbox = document.getElementById('notify-app');
-        const userTableBody = document.getElementById('user-table-body');
 
 
         // --- Functions ---
@@ -486,9 +474,6 @@
             // Load settings data after main app is shown
             loadUserProfile();
             loadNotificationPrefs();
-            if (currentUser.role === 'Administrator' && userTableBody) {
-                populateUserTable();
-            }
         }
         function updateNotificationBadge(count) { /* ... */
              if (count > 0) {
@@ -535,35 +520,38 @@
         }
         function updateActiveSidebar(activePageId) { /* ... */
             sidebarNav.querySelectorAll('.nav-button').forEach(button => {
-                const page = button.getAttribute('data-page');
-                const icon = button.querySelector('.nav-icon');
-                const isActive = page === activePageId;
+                const isActive = button.getAttribute('data-page') === activePageId;
                 button.classList.toggle('bg-blue-600', isActive);
                 button.classList.toggle('text-white', isActive);
-                button.classList.toggle('shadow-inner', isActive);
-                button.classList.toggle('text-gray-300', !isActive);
-                button.classList.toggle('hover:bg-gray-700', !isActive);
-                button.classList.toggle('hover:text-white', !isActive);
-                if (icon) {
-                    icon.classList.toggle('invert', isActive);
-                    icon.classList.toggle('brightness-0', isActive);
-                    icon.classList.toggle('filter', !isActive);
-                    icon.classList.toggle('brightness-50', !isActive);
-                }
+                button.classList.toggle('text-blue-100', !isActive);
+                button.classList.toggle('hover:bg-blue-800', !isActive);
+                if (isActive) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current');
             });
         }
-        function openModal(modalElement) { /* ... */
+        let focusBeforeModal = null;
+        function openModal(modalElement) {
              if (modalElement) {
+                focusBeforeModal = document.activeElement;
                 modalElement.classList.remove('hidden');
                 document.body.style.overflow = 'hidden';
+                (modalElement.querySelector('input:not([type="hidden"])') || modalElement.querySelector('.modal-close-button.btn'))?.focus();
             }
         }
-        function closeModal(modalElement) { /* ... */
+        function closeModal(modalElement) {
              if (modalElement) {
                 modalElement.classList.add('hidden');
                 document.body.style.overflow = '';
+                focusBeforeModal?.focus();
             }
         }
+        function showToast(message, isError = false) {
+            const note = document.createElement('p');
+            note.className = 'rounded-lg px-4 py-3 font-medium text-white shadow-lg ' + (isError ? 'bg-red-700' : 'bg-blue-700');
+            note.textContent = message;
+            document.getElementById('toast').replaceChildren(note);
+            setTimeout(() => note.remove(), 6000);
+        }
+        window.HealthCRMUI = { openModal, closeModal, showToast };
         function toggleDarkMode() { /* ... */
             htmlElement.classList.toggle('dark');
             if (htmlElement.classList.contains('dark')) {
@@ -619,9 +607,9 @@
                     const field = profileForm.querySelector(selector);
                     if (field) field.value = '';
                 });
-                alert(newPassword ? 'Profile and password updated successfully.' : 'Profile saved successfully.');
+                showToast(newPassword ? 'Profile and password updated successfully.' : 'Profile saved successfully.');
             } catch (error) {
-                alert(error.message || 'Unable to save profile.');
+                showToast(error.message || 'Unable to save profile.', true);
             }
         }
 
@@ -639,35 +627,6 @@
                 console.log('[DEBUG] Notification preference loaded:', notifyAppCheckbox.checked);
             }
         }
-
-        async function populateUserTable() {
-            if (!userTableBody) return;
-            userTableBody.replaceChildren();
-            try {
-                const data = await window.HealthCRMAPI.get('/api/users');
-                data.users.forEach(function(user) {
-                    const row = document.createElement('tr');
-                    row.className = 'border-t dark:border-gray-700';
-                    [user.username, user.name, user.role, user.active ? 'Active' : 'Inactive'].forEach(function(value) {
-                        const cell = document.createElement('td');
-                        cell.className = 'p-3 text-gray-700 dark:text-gray-300';
-                        cell.textContent = value;
-                        row.appendChild(cell);
-                    });
-                    userTableBody.appendChild(row);
-                });
-            } catch (error) {
-                const row = document.createElement('tr');
-                const cell = document.createElement('td');
-                cell.colSpan = 4;
-                cell.className = 'p-3 text-red-600';
-                cell.textContent = error.message;
-                row.appendChild(cell);
-                userTableBody.appendChild(row);
-            }
-        }
-
-
 
         // --- Event Listeners ---
         if (loginForm) loginForm.addEventListener('submit', async (e) => { /* ... */
@@ -713,22 +672,30 @@
              modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(modalOverlay); });
          });
 
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal(document.querySelector('.fixed.inset-0:not(.hidden)'));
+        });
+
         // --- Initial Setup ---
         applyInitialTheme();
-        showLoginScreen();
-        (async function restoreAuthenticatedSession() {
-            try {
-                const user = await window.HealthCRMAPI.currentUser();
-                if (user) {
-                    currentUser = user;
-                    showMainApp();
-                    window.dispatchEvent(new Event('healthcrm:authenticated'));
-                }
-            } catch (error) {
-                await window.HealthCRMAPI.logout();
-                showLoginScreen();
-            }
-        })();
+        const announceSignIn = () => window.dispatchEvent(new Event('healthcrm:authenticated'));
+        if (window.HealthCRMAPI.token && sessionStorage.getItem('crmUser')) {
+            // Show the saved session at once and confirm it in the background.
+            showMainApp();
+            // enhancements.js subscribes after this script, so wait until it has run.
+            document.addEventListener('DOMContentLoaded', announceSignIn);
+            window.HealthCRMAPI.currentUser().then((user) => {
+                const changed = JSON.stringify(user) !== JSON.stringify(currentUser);
+                if (!user || !changed) return;
+                currentUser = user;
+                showMainApp();
+                announceSignIn();
+            }).catch(logout);
+        } else {
+            showLoginScreen();
+            // Wake the server and database while the user types, so sign-in does not wait for them.
+            window.HealthCRMAPI.get('/api/health').catch(() => {});
+        }
     </script>
     <script type="module" src="./enhancements.js"></script>
 
