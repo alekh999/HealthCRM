@@ -15,7 +15,7 @@
         </div>
     </noscript>
 
-    <div id="login-screen" class="mx-auto min-h-screen max-w-4xl bg-white shadow-xl">
+    <div id="login-screen" class="min-h-screen bg-white">
         <div class="flex min-h-screen flex-col lg:flex-row">
             <div class="shrink-0 bg-blue-900 lg:sticky lg:top-0 lg:h-screen lg:w-1/2">
                 <div class="grid h-full">
@@ -73,18 +73,17 @@
         </div>
     </div>
 
-    <div id="main-app" class="mx-auto max-w-4xl shadow-xl hidden flex h-screen flex-col-reverse bg-gray-100 dark:bg-gray-900 md:flex-row">
-        <div class="shrink-0 bg-blue-900 text-white dark:bg-gray-950 md:flex md:w-60 md:flex-col">
-            <div class="hidden h-20 items-center gap-3 px-6 md:flex"><svg class="h-9 w-9 shrink-0" aria-hidden="true"><use href="#i-mark"/></svg><span class="text-lg font-semibold leading-tight [font-stretch:112%]">Jabalpur Clinic</span></div>
-            <nav id="sidebar-nav" aria-label="Main" class="flex gap-1 overflow-x-auto p-2 md:flex-1 md:flex-col md:overflow-y-auto md:px-3">
-                <button type="button" data-page="dashboard" class="nav-button flex shrink-0 flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors md:w-full md:flex-row md:gap-3 md:py-2.5 md:text-base"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="whitespace-nowrap">Dashboard</span></button>
-                <button type="button" data-page="patients" class="nav-button flex shrink-0 flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors md:w-full md:flex-row md:gap-3 md:py-2.5 md:text-base"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-users"/></svg><span class="whitespace-nowrap">Patients</span></button>
-                <button type="button" data-page="appointments" class="nav-button flex shrink-0 flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors md:w-full md:flex-row md:gap-3 md:py-2.5 md:text-base"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-calendar"/></svg><span class="whitespace-nowrap">Appointments</span></button>
-                <button type="button" data-page="billing" data-roles="Administrator,Staff" class="nav-button flex shrink-0 flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors md:w-full md:flex-row md:gap-3 md:py-2.5 md:text-base"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-wallet"/></svg><span class="whitespace-nowrap">Billing</span></button>
-                <button type="button" data-page="messages" class="nav-button flex shrink-0 flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors md:w-full md:flex-row md:gap-3 md:py-2.5 md:text-base"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-message-square"/></svg><span class="whitespace-nowrap">Messages</span></button>
-                <button type="button" data-page="assistant" class="nav-button flex shrink-0 flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors md:w-full md:flex-row md:gap-3 md:py-2.5 md:text-base"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-message-circle"/></svg><span class="whitespace-nowrap">Clinic Assistant</span></button>
-                <button type="button" data-page="reports" data-roles="Administrator,Doctor" class="nav-button flex shrink-0 flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors md:w-full md:flex-row md:gap-3 md:py-2.5 md:text-base"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-file-text"/></svg><span class="whitespace-nowrap">Reports</span></button>
-                <button type="button" data-page="settings" class="nav-button flex shrink-0 flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors md:w-full md:flex-row md:gap-3 md:py-2.5 md:text-base"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-settings"/></svg><span class="whitespace-nowrap">Settings</span></button>
+    <div id="main-app" class="hidden flex h-screen flex-col-reverse bg-gray-100 dark:bg-gray-900">
+        <div class="shrink-0 bg-blue-900 text-white dark:bg-gray-950">
+            <nav id="sidebar-nav" aria-label="Main" class="flex gap-1 overflow-x-auto p-2 md:justify-center">
+                <button type="button" data-page="dashboard" class="nav-button flex shrink-0 flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="whitespace-nowrap">Dashboard</span></button>
+                <button type="button" data-page="patients" class="nav-button flex shrink-0 flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-users"/></svg><span class="whitespace-nowrap">Patients</span></button>
+                <button type="button" data-page="appointments" class="nav-button flex shrink-0 flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-calendar"/></svg><span class="whitespace-nowrap">Appointments</span></button>
+                <button type="button" data-page="billing" data-roles="Administrator,Staff" class="nav-button flex shrink-0 flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-wallet"/></svg><span class="whitespace-nowrap">Billing</span></button>
+                <button type="button" data-page="messages" class="nav-button flex shrink-0 flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-message-square"/></svg><span class="whitespace-nowrap">Messages</span></button>
+                <button type="button" data-page="assistant" class="nav-button flex shrink-0 flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-message-circle"/></svg><span class="whitespace-nowrap">Clinic Assistant</span></button>
+                <button type="button" data-page="reports" data-roles="Administrator,Doctor" class="nav-button flex shrink-0 flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-file-text"/></svg><span class="whitespace-nowrap">Reports</span></button>
+                <button type="button" data-page="settings" class="nav-button flex shrink-0 flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors"><svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-settings"/></svg><span class="whitespace-nowrap">Settings</span></button>
             </nav>
         </div>
 
@@ -360,7 +359,7 @@
         </div>
     </div>
 
-    <div id="toast" class="pointer-events-none fixed inset-x-0 bottom-24 z-50 flex justify-center px-4 md:bottom-6" role="status" aria-live="polite"></div>
+    <div id="toast" class="pointer-events-none fixed inset-x-0 bottom-24 z-50 flex justify-center px-4" role="status" aria-live="polite"></div>
 
     <div id="notification-modal" role="dialog" aria-modal="true" aria-labelledby="notification-modal-title" class="fixed inset-0 bg-gray-950/70 backdrop-blur-sm flex items-center justify-center z-50 p-4 hidden">
         <div class="panel shadow-xl w-full max-w-sm flex flex-col overflow-hidden">

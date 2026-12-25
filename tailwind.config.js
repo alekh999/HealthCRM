@@ -3,9 +3,6 @@ export default {
     content: ['./index.html', './enhancements.js'],
     darkMode: 'class',
     theme: {
-        // Desktop uses the phone layout: with no breakpoints, sm:, md: and lg: classes produce no CSS.
-        // Delete this line to bring the wide layout back.
-        screens: {},
         extend: {
             fontFamily: { sans: ['"Anek Latin"', 'system-ui', 'sans-serif'] },
             colors: {
